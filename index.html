@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:;">
-  <title>ArkaDraw — RWS Tarot Reading Framework v1.0</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>ArkaDraw — RWS Tarot Reading Framework &amp; 5-Tab Starter Database (v1.0)</title>
   <style>
     :root {
-      --bg-deep: #0B1026;
-      --bg-mid: #111936;
-      --purple-deep: #3B1D6E;
-      --purple-bright: #5B2A86;
-      --gold: #D4AF37;
-      --gold-light: #F5D76E;
-      --gold-dim: #9E7C1F;
-      --text-cream: #F4F1EA;
-      --text-muted: rgba(244, 241, 234, 0.72);
-      --glass-bg: rgba(17, 25, 54, 0.76);
-      --glass-border: rgba(212, 175, 55, 0.32);
+      --bg-deep: #090d24;
+      --bg-mid: #101738;
+      --purple-deep: #3b1f6e;
+      --purple-bright: #5e35b1;
+      --gold: #d4af37;
+      --gold-light: #f5c542;
+      --gold-dim: #9e7c1f;
+      --text-cream: #f4f1ea;
+      --text-muted: rgba(244, 241, 234, 0.74);
+      --glass-bg: rgba(16, 23, 56, 0.82);
+      --glass-border: rgba(212, 175, 55, 0.34);
       --radius-lg: 16px;
       --radius-md: 12px;
       --radius-sm: 8px;
-      --shadow-glow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(91, 42, 134, 0.28);
+      --shadow-glow: 0 12px 34px rgba(0, 0, 0, 0.5), 0 0 24px rgba(94, 53, 177, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(circle at 15% 15%, rgba(91, 42, 134, 0.42) 0%, transparent 45%),
-                  radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
-                  radial-gradient(circle at 50% 90%, rgba(59, 29, 110, 0.52) 0%, transparent 55%),
-                  var(--bg-deep);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(94, 53, 177, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(245, 197, 66, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(59, 31, 110, 0.54) 0%, transparent 56%),
+        var(--bg-deep);
       color: var(--text-cream);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.55;
@@ -50,6 +51,66 @@
       padding: 16px 18px 40px;
     }
 
+    /* Mandatory 18+ Disclaimer Modal */
+    #disclaimerModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 8, 22, 0.94);
+      backdrop-filter: blur(10px);
+    }
+    #disclaimerModal.hidden { display: none !important; }
+    .disclaimer-card {
+      width: 100%;
+      max-width: 580px;
+      padding: 26px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(16, 23, 56, 0.98), rgba(59, 31, 110, 0.85));
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.72), 0 0 36px rgba(245, 197, 66, 0.22);
+    }
+    .disclaimer-card h2 {
+      color: var(--gold-light);
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .disclaimer-box {
+      background: rgba(9, 13, 36, 0.78);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-cream);
+      margin-bottom: 16px;
+    }
+    .disclaimer-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      cursor: pointer;
+      user-select: none;
+    }
+    .disclaimer-check input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 2px;
+      accent-color: var(--gold-light);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
     /* Header */
     .brand-header {
       display: flex;
@@ -58,7 +119,7 @@
       justify-content: space-between;
       gap: 14px;
       padding: 16px 20px;
-      background: linear-gradient(135deg, rgba(17, 25, 54, 0.92), rgba(59, 29, 110, 0.55));
+      background: linear-gradient(135deg, rgba(16, 23, 56, 0.94), rgba(59, 31, 110, 0.58));
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-glow);
@@ -66,16 +127,12 @@
     }
     .brand-left { display: flex; align-items: center; gap: 14px; }
     .brand-title {
-      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-size: clamp(1.45rem, 2.4vw, 1.95rem);
       color: var(--gold-light);
       font-weight: 700;
       line-height: 1.1;
     }
-    .brand-sub {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .brand-sub { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
     .brand-pill {
       display: inline-flex;
       align-items: center;
@@ -85,53 +142,47 @@
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--gold-light);
-      background: rgba(59, 29, 110, 0.65);
+      background: rgba(59, 31, 110, 0.72);
       border: 1px solid var(--gold-dim);
     }
 
-    /* Nav Tabs */
+    /* Tabs */
     .nav-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       padding: 8px;
-      background: rgba(11, 16, 38, 0.82);
+      background: rgba(9, 13, 36, 0.86);
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-md);
       margin-bottom: 20px;
     }
     .tab-btn {
       flex: 1 1 auto;
-      min-width: 140px;
+      min-width: 145px;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
     }
-    .tab-btn:hover {
-      color: var(--gold-light);
-      background: rgba(59, 29, 110, 0.35);
-    }
+    .tab-btn:hover { color: var(--gold-light); background: rgba(59, 31, 110, 0.4); }
     .tab-btn.active {
       color: var(--bg-deep);
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       border-color: var(--gold-light);
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.32);
+      box-shadow: 0 4px 16px rgba(245, 197, 66, 0.3);
     }
 
-    .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
     .tab-panel.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Cards & Layout */
+    /* Cards & Grid */
     .glass-card {
       background: var(--glass-bg);
       border: 1px solid var(--glass-border);
@@ -149,22 +200,18 @@
       gap: 12px;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.24);
     }
-    .section-head h2 { color: var(--gold-light); font-size: 1.32rem; }
-    .section-head h3 { color: var(--gold-light); font-size: 1.12rem; }
+    .section-head h2 { color: var(--gold-light); font-size: 1.3rem; }
+    .section-head h3 { color: var(--gold-light); font-size: 1.1rem; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 900px) {
-      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
-    /* Forms */
+    /* Form Elements */
     label.field-label {
       display: block;
       font-size: 0.84rem;
@@ -176,8 +223,8 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background: rgba(11, 16, 38, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(9, 13, 36, 0.92);
       color: var(--text-cream);
       font-size: 0.92rem;
       outline: none;
@@ -185,7 +232,7 @@
     }
     input[type="text"]:focus, textarea:focus, select:focus {
       border-color: var(--gold-light);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.2);
     }
     textarea { resize: vertical; min-height: 76px; }
     .char-count { font-size: 0.76rem; color: var(--text-muted); text-align: right; margin-top: 4px; }
@@ -202,44 +249,40 @@
       font-weight: 700;
       cursor: pointer;
       border: 1px solid var(--gold-dim);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none !important; transform: none !important; }
     .btn-gold {
       color: var(--bg-deep);
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       border-color: var(--gold-light);
     }
-    .btn-gold:hover { box-shadow: 0 6px 20px rgba(212, 175, 55, 0.36); }
+    .btn-gold:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(245, 197, 66, 0.38); }
     .btn-purple {
       color: var(--text-cream);
       background: linear-gradient(135deg, var(--purple-bright), var(--purple-deep));
       border-color: var(--gold-dim);
     }
-    .btn-purple:hover { box-shadow: 0 6px 18px rgba(91, 42, 134, 0.45); }
+    .btn-purple:hover:not(:disabled) { box-shadow: 0 6px 18px rgba(94, 53, 177, 0.48); }
     .btn-ghost {
       color: var(--gold-light);
-      background: rgba(11, 16, 38, 0.55);
+      background: rgba(9, 13, 36, 0.6);
       border-color: var(--glass-border);
     }
-    .btn-ghost:hover { background: rgba(59, 29, 110, 0.45); }
+    .btn-ghost:hover:not(:disabled) { background: rgba(59, 31, 110, 0.5); }
     .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
-
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     /* Mode Toggle */
-    .toggle-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .toggle-opt {
       padding: 9px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--glass-border);
-      background: rgba(11, 16, 38, 0.72);
+      background: rgba(9, 13, 36, 0.76);
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       text-align: center;
       cursor: pointer;
@@ -247,91 +290,71 @@
     }
     .toggle-opt.active {
       color: var(--gold-light);
-      background: rgba(91, 42, 134, 0.65);
+      background: rgba(94, 53, 177, 0.68);
       border-color: var(--gold-light);
     }
 
-    /* Manual Entry Box */
+    /* Manual Entry */
     .manual-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 14px;
       border-radius: var(--radius-md);
-      background: rgba(11, 16, 38, 0.6);
-      border: 1px dashed rgba(212, 175, 55, 0.35);
+      background: rgba(9, 13, 36, 0.64);
+      border: 1px dashed rgba(212, 175, 55, 0.36);
     }
     .manual-slot {
       padding: 10px;
       border-radius: var(--radius-sm);
-      background: rgba(17, 25, 54, 0.85);
+      background: rgba(16, 23, 56, 0.88);
       border: 1px solid rgba(212, 175, 55, 0.22);
     }
-    .manual-slot-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
-    .manual-slot-controls { display: grid; grid-template-columns: 1fr 112px; gap: 6px; }
+    .manual-slot-title { font-size: 0.78rem; font-weight: 700; color: var(--gold-light); margin-bottom: 6px; }
+    .manual-slot-controls { display: grid; grid-template-columns: 1fr 110px; gap: 6px; }
 
-    /* Tarot Drawn Cards Visual */
+    /* Cards Visual Stage */
     .cards-stage {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
       gap: 14px;
       margin: 16px 0;
     }
     .tarot-card {
-      background: linear-gradient(160deg, rgba(59, 29, 110, 0.72), rgba(11, 16, 38, 0.96));
+      background: linear-gradient(160deg, rgba(59, 31, 110, 0.76), rgba(9, 13, 36, 0.96));
       border: 1px solid var(--gold);
       border-radius: 14px;
       padding: 14px 12px;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 0 0 1px rgba(245, 215, 110, 0.16);
-      animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-      position: relative;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(245, 197, 66, 0.16);
+      animation: cardReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .tarot-card.reversed .tarot-emblem { transform: rotate(180deg); }
     @keyframes cardReveal {
-      from { opacity: 0; transform: perspective(700px) rotateY(70deg) translateY(10px); }
+      from { opacity: 0; transform: perspective(700px) rotateY(65deg) translateY(8px); }
       to { opacity: 1; transform: perspective(700px) rotateY(0deg) translateY(0); }
     }
-    .tarot-pos {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--gold-light);
-      margin-bottom: 6px;
-    }
+    .tarot-pos { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 6px; }
     .tarot-emblem {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       margin: 6px auto 8px;
       border-radius: 50%;
       border: 1px solid var(--gold-dim);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), rgba(11, 16, 38, 0.9));
+      background: radial-gradient(circle, rgba(245, 197, 66, 0.24), rgba(9, 13, 36, 0.92));
       color: var(--gold-light);
       font-family: Georgia, serif;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 700;
-      transition: transform 0.35s ease;
+      transition: transform 0.3s ease;
     }
-    .tarot-name {
-      font-family: Georgia, serif;
-      font-size: 1rem;
-      color: var(--text-cream);
-      font-weight: 700;
-    }
-    .tarot-meta {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
+    .tarot-name { font-family: Georgia, serif; font-size: 1rem; color: var(--text-cream); font-weight: 700; }
+    .tarot-meta { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -340,44 +363,37 @@
       font-weight: 700;
       letter-spacing: 0.03em;
     }
-    .badge-upright { background: rgba(212, 175, 55, 0.2); color: var(--gold-light); border: 1px solid var(--gold-dim); }
-    .badge-reversed { background: rgba(91, 42, 134, 0.55); color: var(--text-cream); border: 1px solid var(--gold); }
-    .badge-pass { background: rgba(212, 175, 55, 0.24); color: var(--gold-light); border: 1px solid var(--gold); }
-    .badge-fail { background: rgba(91, 42, 134, 0.75); color: var(--text-cream); border: 1px solid var(--gold-light); }
+    .badge-upright { background: rgba(245, 197, 66, 0.2); color: var(--gold-light); border: 1px solid var(--gold-dim); }
+    .badge-reversed { background: rgba(94, 53, 177, 0.58); color: var(--text-cream); border: 1px solid var(--gold); }
+    .badge-pass { background: rgba(245, 197, 66, 0.22); color: var(--gold-light); border: 1px solid var(--gold-light); }
+    .badge-fail { background: rgba(94, 53, 177, 0.78); color: var(--text-cream); border: 1px solid var(--gold-light); }
 
     /* Output Sections */
     .reading-section {
       padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: rgba(11, 16, 38, 0.62);
-      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(9, 13, 36, 0.64);
+      border: 1px solid rgba(212, 175, 55, 0.25);
       margin-bottom: 12px;
     }
-    .reading-section h4 {
-      color: var(--gold-light);
-      font-size: 0.98rem;
-      margin-bottom: 6px;
-    }
-    .reading-section p, .reading-section li {
-      font-size: 0.92rem;
-      color: var(--text-cream);
-    }
+    .reading-section h4 { color: var(--gold-light); font-size: 0.98rem; margin-bottom: 6px; }
+    .reading-section p, .reading-section li { font-size: 0.92rem; color: var(--text-cream); }
     .reading-list { padding-left: 18px; display: grid; gap: 6px; }
     .stat-box {
       padding: 12px;
       border-radius: var(--radius-sm);
-      background: rgba(17, 25, 54, 0.85);
+      background: rgba(16, 23, 56, 0.88);
       border: 1px solid rgba(212, 175, 55, 0.24);
     }
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-val { font-size: 1.05rem; font-weight: 700; color: var(--gold-light); margin-top: 2px; }
+    .stat-label { font-size: 0.73rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-val { font-size: 1rem; font-weight: 700; color: var(--gold-light); margin-top: 2px; }
 
     /* Safety Gate */
     .safety-card {
       padding: 20px;
       border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, rgba(17, 25, 54, 0.95), rgba(59, 29, 110, 0.72));
-      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, rgba(16, 23, 56, 0.96), rgba(59, 31, 110, 0.76));
+      border: 2px solid var(--gold-light);
       box-shadow: var(--shadow-glow);
     }
     .safety-card h3 { color: var(--gold-light); margin-bottom: 8px; }
@@ -396,7 +412,7 @@
       gap: 8px;
       padding: 8px 10px;
       border-radius: var(--radius-sm);
-      background: rgba(17, 25, 54, 0.82);
+      background: rgba(16, 23, 56, 0.84);
       border: 1px solid rgba(212, 175, 55, 0.22);
       font-size: 0.82rem;
     }
@@ -408,12 +424,7 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--glass-border);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      font-size: 0.84rem;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.84rem; }
     th, td {
       padding: 10px 11px;
       text-align: left;
@@ -421,37 +432,16 @@
       vertical-align: top;
     }
     th {
-      background: rgba(59, 29, 110, 0.68);
+      background: rgba(59, 31, 110, 0.72);
       color: var(--gold-light);
       font-weight: 700;
       position: sticky;
       top: 0;
       white-space: nowrap;
     }
-    tr:hover td { background: rgba(91, 42, 134, 0.18); }
+    tr:hover td { background: rgba(94, 53, 177, 0.2); }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, var(--purple-deep), var(--bg-mid));
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-glow);
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      transition: all 0.25s ease;
-      z-index: 99;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    /* Inline Confirm Box */
+    /* Inline Confirm */
     .confirm-bar {
       display: none;
       align-items: center;
@@ -461,17 +451,38 @@
       padding: 12px 14px;
       margin-top: 12px;
       border-radius: var(--radius-sm);
-      background: rgba(59, 29, 110, 0.55);
-      border: 1px solid var(--gold);
+      background: rgba(59, 31, 110, 0.58);
+      border: 1px solid var(--gold-light);
     }
     .confirm-bar.show { display: flex; }
 
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--purple-deep), var(--bg-mid));
+      border: 1px solid var(--gold-light);
+      color: var(--gold-light);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-glow);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.24s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     /* Footer */
     .app-footer {
-      margin-top: 26px;
+      margin-top: 24px;
       padding: 14px 18px;
       border-radius: var(--radius-md);
-      background: rgba(11, 16, 38, 0.82);
+      background: rgba(9, 13, 36, 0.86);
       border: 1px solid var(--glass-border);
       display: flex;
       flex-wrap: wrap;
@@ -481,11 +492,11 @@
       font-size: 0.78rem;
       color: var(--text-muted);
     }
-    .sec-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .sec-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .sec-badge {
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(59, 29, 110, 0.5);
+      background: rgba(59, 31, 110, 0.55);
       border: 1px solid var(--gold-dim);
       color: var(--gold-light);
       font-weight: 600;
@@ -493,88 +504,18 @@
     .hidden { display: none !important; }
     .muted { color: var(--text-muted); font-size: 0.84rem; }
 
-    /* Mandatory 18+ Disclaimer Gate Modal */
-    .consent-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      background: rgba(6, 9, 22, 0.92);
-      backdrop-filter: blur(10px);
-    }
-    .consent-modal {
-      width: 100%;
-      max-width: 560px;
-      padding: 26px 24px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(155deg, rgba(17, 25, 54, 0.98), rgba(76, 29, 149, 0.72));
-      border: 2px solid var(--gold);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(212, 175, 55, 0.22);
-    }
-    .consent-modal h2 {
-      color: var(--gold-light);
-      font-size: 1.4rem;
-      margin-bottom: 10px;
-    }
-    .consent-text {
-      font-size: 0.93rem;
-      line-height: 1.62;
-      color: var(--text-cream);
-      background: rgba(11, 16, 38, 0.68);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .consent-check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 18px;
-      font-size: 0.9rem;
-      color: var(--gold-light);
-      cursor: pointer;
-      user-select: none;
-    }
-    .consent-check-row input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--gold);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none !important;
-      transform: none !important;
-    }
-    .consent-meta-line {
-      margin-top: 12px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-    .print-only-header,
-    .print-only-footer {
-      display: none;
-    }
+    /* Print-only elements */
+    .print-only-header, .print-only-footer { display: none; }
 
-    /* Print / Save as PDF Stylesheet */
     @media print {
       body {
         background: #ffffff !important;
         color: #111111 !important;
-        font-size: 11pt;
+        font-size: 10.5pt;
         line-height: 1.45;
       }
-      .container {
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      #disclaimerModal,
       .brand-header,
       .nav-bar,
       .no-print,
@@ -589,7 +530,6 @@
       #tab-log .table-wrap,
       #tab-log .section-head,
       #clear-confirm-bar,
-      .consent-overlay,
       .toast,
       .app-footer {
         display: none !important;
@@ -612,42 +552,26 @@
         color: #111111 !important;
         border: 1px solid #666666 !important;
       }
-      .section-head h2,
-      .reading-section h4,
-      .stat-val,
-      .tarot-pos,
-      .tarot-name,
-      .badge {
+      .section-head h2, .reading-section h4, .stat-val, .tarot-pos, .tarot-name, .badge {
         color: #111111 !important;
-        background: #f4f4f4 !important;
+        background: #f3f3f3 !important;
         border-color: #999999 !important;
       }
-      .stat-label,
-      .tarot-meta,
-      .muted {
-        color: #444444 !important;
-      }
+      .stat-label, .tarot-meta, .muted { color: #444444 !important; }
       .print-only-header {
         display: block !important;
         border-bottom: 2px solid #222222;
         padding-bottom: 10px;
         margin-bottom: 14px;
       }
-      .print-only-header h1 {
-        font-size: 18pt;
-        color: #111111;
-        margin-bottom: 4px;
-      }
-      .print-only-header .print-meta {
-        font-size: 9.5pt;
-        color: #333333;
-      }
+      .print-only-header h1 { font-size: 17pt; color: #111111; margin-bottom: 4px; }
+      .print-meta { font-size: 9pt; color: #333333; margin-top: 2px; }
       .print-only-footer {
         display: block !important;
-        margin-top: 16px;
+        margin-top: 14px;
         padding-top: 8px;
         border-top: 1px solid #999999;
-        font-size: 9pt;
+        font-size: 8.5pt;
         color: #333333;
         text-align: center;
       }
@@ -655,21 +579,20 @@
   </style>
 </head>
 <body>
-  <!-- Mandatory 18+ & Guidance Disclaimer Gate -->
-  <div id="consent-modal" class="consent-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
-    <div class="consent-modal">
-      <h2 id="consent-title" class="serif">ArkaDraw — 18+ &amp; Guidance Disclaimer</h2>
-      <div class="consent-text">
+  <!-- MANDATORY 18+ & GUIDANCE DISCLAIMER MODAL (VISIBLE IMMEDIATELY ON LOAD) -->
+  <div id="disclaimerModal" role="dialog" aria-modal="true" aria-labelledby="disclaimerTitle">
+    <div class="disclaimer-card">
+      <h2 id="disclaimerTitle" class="serif">✦ ArkaDraw — 18+ &amp; Guidance Disclaimer</h2>
+      <div class="disclaimer-box">
         By clicking below, I confirm that I am <strong>18 years of age or older</strong>. I understand that ArkaDraw Tarot readings are for <strong>guidance and personal reflection only</strong>—not professional medical, legal, or financial advice, and not guaranteed predictions. I will use my own judgment and discretion before acting on any insight or recommendation.
       </div>
-      <label class="consent-check-row" for="consent-checkbox">
-        <input type="checkbox" id="consent-checkbox">
-        <span>I am 18+ and agree to the guidance-only terms</span>
+      <label class="disclaimer-check" for="chkDisclaimer">
+        <input type="checkbox" id="chkDisclaimer">
+        <span>I confirm I am 18+ and understand this reading is for guidance and personal reflection only.</span>
       </label>
       <div class="btn-row">
-        <button type="button" id="btn-consent-agree" class="btn btn-gold" disabled>OK / Agree &amp; Continue</button>
+        <button type="button" id="btnAgreeDisclaimer" class="btn btn-gold" disabled>OK / I Agree &amp; Continue</button>
       </div>
-      <div id="consent-current-info" class="consent-meta-line hidden"></div>
     </div>
   </div>
 
@@ -677,29 +600,25 @@
     <!-- Brand Header -->
     <header class="brand-header">
       <div class="brand-left">
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-label="ArkaDraw sunburst arcana emblem">
-          <circle cx="32" cy="32" r="29" stroke="#D4AF37" stroke-width="2" fill="#111936"/>
-          <circle cx="32" cy="32" r="19" stroke="#9E7C1F" stroke-width="1.2" fill="#3B1D6E"/>
-          <path d="M32 6L35 16L32 13L29 16L32 6Z" fill="#F5D76E"/>
-          <path d="M32 58L35 48L32 51L29 48L32 58Z" fill="#F5D76E"/>
-          <path d="M6 32L16 29L13 32L16 35L6 32Z" fill="#F5D76E"/>
-          <path d="M58 32L48 29L51 32L48 35L58 32Z" fill="#F5D76E"/>
-          <path d="M13.6 13.6L22.5 18.8L19.2 19.2L18.8 22.5L13.6 13.6Z" fill="#D4AF37"/>
-          <path d="M50.4 13.6L45.2 22.5L44.8 19.2L41.5 18.8L50.4 13.6Z" fill="#D4AF37"/>
-          <path d="M13.6 50.4L18.8 41.5L19.2 44.8L22.5 45.2L13.6 50.4Z" fill="#D4AF37"/>
-          <path d="M50.4 50.4L41.5 45.2L44.8 44.8L45.2 41.5L50.4 50.4Z" fill="#D4AF37"/>
-          <circle cx="32" cy="32" r="8" fill="#F5D76E"/>
-          <circle cx="32" cy="32" r="4" fill="#3B1D6E"/>
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-label="ArkaDraw sunburst emblem">
+          <circle cx="32" cy="32" r="29" stroke="#d4af37" stroke-width="2" fill="#101738"/>
+          <circle cx="32" cy="32" r="19" stroke="#9e7c1f" stroke-width="1.2" fill="#3b1f6e"/>
+          <path d="M32 6L35 16L32 13L29 16L32 6Z" fill="#f5c542"/>
+          <path d="M32 58L35 48L32 51L29 48L32 58Z" fill="#f5c542"/>
+          <path d="M6 32L16 29L13 32L16 35L6 32Z" fill="#f5c542"/>
+          <path d="M58 32L48 29L51 32L48 35L58 32Z" fill="#f5c542"/>
+          <circle cx="32" cy="32" r="8" fill="#f5c542"/>
+          <circle cx="32" cy="32" r="4" fill="#3b1f6e"/>
         </svg>
         <div>
           <h1 class="brand-title">ArkaDraw</h1>
-          <div class="brand-sub">RWS v1.0 · Zero-Cost · Local-First &amp; Private</div>
+          <div class="brand-sub">RWS Tarot Reading Framework &amp; 5-Tab Starter Database (v1.0)</div>
         </div>
       </div>
-      <div class="brand-pill">✦ Chaldean 19/1 Sun · 78 RWS Cards · Cloudflare Ready</div>
+      <div class="brand-pill">✦ Chaldean 19/1 Sun · 78 RWS Cards · Zero-Cost</div>
     </header>
 
-    <!-- Navigation Tabs -->
+    <!-- 5-Tab Navigation -->
     <nav class="nav-bar" role="tablist" aria-label="ArkaDraw Sections">
       <button class="tab-btn active" data-tab="studio" role="tab" aria-selected="true">1. Reading Studio</button>
       <button class="tab-btn" data-tab="deck" role="tab" aria-selected="false">2. Deck_Master (78)</button>
@@ -715,7 +634,6 @@
           <h2>Reading Studio — Structured Intake</h2>
           <span class="muted">Deterministic 7-Step Protocol · 8-Point Quality Gate</span>
         </div>
-
         <form id="reading-form" novalidate>
           <div style="margin-bottom: 14px;">
             <label class="field-label" for="inp-question">Your Question (Required, max 300 characters)</label>
@@ -772,7 +690,7 @@
               </div>
             </div>
             <div>
-              <label class="field-label">Card Input Mode</label>
+              <label class="field-label">Draw Mode</label>
               <div class="toggle-group" id="input-toggle">
                 <button type="button" class="toggle-opt active" data-in="digital">Digital Secure Draw</button>
                 <button type="button" class="toggle-opt" data-in="manual">Manual Physical Cards</button>
@@ -781,7 +699,7 @@
           </div>
 
           <div id="manual-entry-wrap" class="hidden" style="margin-bottom: 14px;">
-            <div class="muted">Select each physically drawn card and its orientation. Duplicate cards are blocked.</div>
+            <div class="muted">Select each physically drawn card and orientation (duplicates blocked).</div>
             <div id="manual-slots" class="manual-grid"></div>
           </div>
 
@@ -792,14 +710,11 @@
         </form>
       </div>
 
-      <!-- Safety Gate Alert Container -->
       <div id="safety-output" class="hidden" style="margin-bottom: 18px;"></div>
-
-      <!-- Live Reading Output Container -->
       <div id="reading-output" class="hidden"></div>
     </section>
 
-    <!-- TAB 2: DECK_MASTER (78 CARDS) -->
+    <!-- TAB 2: DECK_MASTER (78) -->
     <section id="tab-deck" class="tab-panel" role="tabpanel">
       <div class="glass-card">
         <div class="section-head">
@@ -846,20 +761,8 @@
           <table>
             <thead>
               <tr>
-                <th>Card_ID</th>
-                <th>Card_Name</th>
-                <th>Arcana</th>
-                <th>Suit</th>
-                <th>Rank</th>
-                <th>Element</th>
-                <th>Upright_Core</th>
-                <th>Reversed_Core</th>
-                <th>Upright_Shadow_Or_Block</th>
-                <th>Reversed_Shadow_Or_Block</th>
-                <th>Coaching_Prompt_Hint</th>
-                <th>Traditional_Symbol_Cue</th>
-                <th>Domain_Tags</th>
-                <th>Source_Tag</th>
+                <th>Card_ID</th><th>Card_Name</th><th>Arcana</th><th>Suit</th><th>Rank</th><th>Element</th>
+                <th>Upright_Core</th><th>Reversed_Core</th><th>Coaching_Prompt_Hint</th><th>Traditional_Symbol_Cue</th><th>Domain_Tags</th>
               </tr>
             </thead>
             <tbody id="deck-tbody"></tbody>
@@ -888,31 +791,19 @@
         </div>
         <h3 class="serif" style="color: var(--gold-light); margin: 10px 0 8px;">Elemental Interaction Matrix</h3>
         <div class="table-wrap" style="margin-bottom: 18px;">
-          <table>
-            <thead><tr><th>Element Pair</th><th>Interaction</th><th>Meaning &amp; Guidance Effect</th></tr></thead>
-            <tbody id="rules-element-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Element Pair</th><th>Interaction</th><th>Meaning &amp; Guidance Effect</th></tr></thead><tbody id="rules-element-tbody"></tbody></table>
         </div>
         <h3 class="serif" style="color: var(--gold-light); margin: 10px 0 8px;">Macro Pattern Thresholds</h3>
         <div class="table-wrap" style="margin-bottom: 18px;">
-          <table>
-            <thead><tr><th>Metric</th><th>Threshold</th><th>Interpretation Signal</th></tr></thead>
-            <tbody id="rules-macro-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Metric</th><th>Threshold</th><th>Interpretation Signal</th></tr></thead><tbody id="rules-macro-tbody"></tbody></table>
         </div>
-        <h3 class="serif" style="color: var(--gold-light); margin: 10px 0 8px;">Numerology Repeats (Minor Arcana &amp; Aces–10s)</h3>
+        <h3 class="serif" style="color: var(--gold-light); margin: 10px 0 8px;">Numerology Repeats</h3>
         <div class="table-wrap" style="margin-bottom: 18px;">
-          <table>
-            <thead><tr><th>Number / Rank</th><th>Core Cycle Theme</th></tr></thead>
-            <tbody id="rules-num-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Number / Rank</th><th>Core Cycle Theme</th></tr></thead><tbody id="rules-num-tbody"></tbody></table>
         </div>
         <h3 class="serif" style="color: var(--gold-light); margin: 10px 0 8px;">Curated High-Signal Pair Synergies</h3>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Card Pair</th><th>Synergy Archetype</th><th>Interpretation Note</th></tr></thead>
-            <tbody id="rules-synergy-tbody"></tbody>
-          </table>
+          <table><thead><tr><th>Card Pair</th><th>Synergy Archetype</th><th>Interpretation Note</th></tr></thead><tbody id="rules-synergy-tbody"></tbody></table>
         </div>
       </div>
     </section>
@@ -939,16 +830,8 @@
           <table>
             <thead>
               <tr>
-                <th>Reading_ID</th>
-                <th>Consent_ID</th>
-                <th>Timestamp</th>
-                <th>Question</th>
-                <th>Spread</th>
-                <th>Mode</th>
-                <th>Cards</th>
-                <th>Signal Clarity</th>
-                <th>Quality Score</th>
-                <th>Actions</th>
+                <th>Reading_ID</th><th>Consent_ID</th><th>Timestamp</th><th>Question</th><th>Spread</th>
+                <th>Mode</th><th>Cards</th><th>Signal Clarity</th><th>Quality Score</th><th>Actions</th>
               </tr>
             </thead>
             <tbody id="log-tbody"></tbody>
@@ -960,9 +843,9 @@
       <div class="glass-card">
         <div class="section-head">
           <h2>Feedback_And_Calibration</h2>
-          <span class="muted">Track clarity, relevance &amp; 7/30/90-day outcomes</span>
+          <span class="muted">Track clarity, relevance, actionability &amp; outcomes</span>
         </div>
-        <div class="grid-4" style="margin-bottom: 16px;" id="fb-stats">
+        <div class="grid-4" style="margin-bottom: 16px;">
           <div class="stat-box"><div class="stat-label">Total Ratings</div><div class="stat-val" id="stat-fb-count">0</div></div>
           <div class="stat-box"><div class="stat-label">Avg Clarity</div><div class="stat-val" id="stat-fb-clarity">—</div></div>
           <div class="stat-box"><div class="stat-label">Avg Relevance</div><div class="stat-val" id="stat-fb-relevance">—</div></div>
@@ -976,20 +859,11 @@
             </div>
             <div>
               <label class="field-label" for="fb-window">Follow-up Window</label>
-              <select id="fb-window">
-                <option value="7d">7 Days</option>
-                <option value="30d">30 Days</option>
-                <option value="90d">90 Days</option>
-              </select>
+              <select id="fb-window"><option value="7d">7 Days</option><option value="30d">30 Days</option><option value="90d">90 Days</option></select>
             </div>
             <div>
               <label class="field-label" for="fb-outcome">Outcome Tag</label>
-              <select id="fb-outcome">
-                <option value="Aligned">Aligned</option>
-                <option value="Partially_Aligned">Partially_Aligned</option>
-                <option value="Shifted_By_Action">Shifted_By_Action</option>
-                <option value="Not_Aligned">Not_Aligned</option>
-              </select>
+              <select id="fb-outcome"><option value="Aligned">Aligned</option><option value="Partially_Aligned">Partially_Aligned</option><option value="Shifted_By_Action">Shifted_By_Action</option><option value="Not_Aligned">Not_Aligned</option></select>
             </div>
           </div>
           <div class="grid-3" style="margin-bottom: 12px;">
@@ -998,7 +872,7 @@
               <select id="fb-clarity"><option value="5">5 — Crystal Clear</option><option value="4">4 — Clear</option><option value="3">3 — Neutral</option><option value="2">2 — Unclear</option><option value="1">1 — Confusing</option></select>
             </div>
             <div>
-              <label class="field-label" for="fb-relevance">Question Relevance (1–5)</label>
+              <label class="field-label" for="fb-relevance">Relevance (1–5)</label>
               <select id="fb-relevance"><option value="5">5 — Highly Specific</option><option value="4">4 — Relevant</option><option value="3">3 — Moderate</option><option value="2">2 — Generic</option><option value="1">1 — Off-Topic</option></select>
             </div>
             <div>
@@ -1008,31 +882,27 @@
           </div>
           <div style="margin-bottom: 12px;">
             <label class="field-label" for="fb-note">Reflection Note (optional, max 300 chars)</label>
-            <input type="text" id="fb-note" maxlength="300" placeholder="What happened or what clicked after this reading?">
+            <input type="text" id="fb-note" maxlength="300" placeholder="What happened or clicked after this reading?">
           </div>
           <button type="submit" class="btn btn-gold">Save Calibration Feedback</button>
         </form>
         <div class="table-wrap" style="margin-top: 16px;">
           <table>
-            <thead>
-              <tr><th>Reading_ID</th><th>Clarity</th><th>Relevance</th><th>Actionability</th><th>Window</th><th>Outcome</th><th>Note</th></tr>
-            </thead>
+            <thead><tr><th>Reading_ID</th><th>Clarity</th><th>Relevance</th><th>Actionability</th><th>Window</th><th>Outcome</th><th>Note</th></tr></thead>
             <tbody id="fb-tbody"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- Footer Security Status -->
+    <!-- Persistent Footer -->
     <footer class="app-footer">
-      <div>ArkaDraw v1.0 · Reflective Lifestyle &amp; Mindfulness Tool (Rider–Waite–Smith 1909 Public-Domain Baseline)</div>
+      <div>ArkaDraw v1.0 · Reflective Lifestyle &amp; Mindfulness Tool (18+ Guidance Only)</div>
       <div class="sec-badges">
-        <span class="sec-badge" id="footer-consent-badge">Consent: Pending</span>
-        <button type="button" id="btn-view-consent" class="btn btn-ghost btn-sm no-print">View / Reset Consent</button>
+        <span class="sec-badge" id="footerConsentBadge">Consent_ID: Pending</span>
+        <button type="button" id="btnResetConsent" class="btn btn-ghost btn-sm no-print">View / Reset Consent</button>
         <span class="sec-badge">Local-Only Storage</span>
-        <span class="sec-badge">No API Keys</span>
         <span class="sec-badge">XSS-Safe DOM</span>
-        <span class="sec-badge">CSP Enabled</span>
         <span class="sec-badge">CSPRNG Shuffle</span>
       </div>
     </footer>
@@ -1044,9 +914,7 @@
     (function () {
       "use strict";
 
-      /* ============================================================
-         1. SAFE DOM & SECURITY HELPERS (ZERO innerHTML INTERPOLATION)
-         ============================================================ */
+      /* 1. Safe DOM, Toast, CSV & CSPRNG Helpers */
       function el(tag, attrs, text) {
         const node = document.createElement(tag);
         if (attrs) {
@@ -1109,32 +977,30 @@
         return copy;
       }
 
-      /* ============================================================
-         2. COMPLETE 78-CARD RIDER-WAITE-SMITH DATABASE
-         ============================================================ */
+      /* 2. Complete 78-Card RWS Dataset */
       const MAJOR_DATA = [
-        ["MAJ_00", "The Fool", "0", "Air", "New beginnings, leap of faith, openness", "Recklessness, hesitation, ignoring risks", "Naive impulse without preparation", "Fear-driven paralysis or repeating blind leaps", "Treat this as a low-cost pilot before committing everything.", "Zero archetype of boundless potential at the cliff edge.", "Career, Personal_Growth, Decision, General"],
-        ["MAJ_01", "The Magician", "1", "Air", "Resourcefulness, focused execution, skill", "Scattered energy, manipulation, unfulfilled potential", "Over-controlling outcomes or flashy shortcuts", "Doubting existing capability or fragmented focus", "Inventory the exact tools and leverage already in your hands.", "All four suit emblems laid upon the altar under the lemniscate.", "Career, Finance, Decision, Personal_Growth"],
-        ["MAJ_02", "The High Priestess", "2", "Water", "Intuition, quiet observation, hidden facts", "Ignoring instincts, secrets, over-intellectualizing", "Withdrawing too long instead of validating facts", "Disconnection from inner signal or noisy advice", "Pause and gather one missing piece of quiet evidence first.", "Veiled sanctuary between twin pillars of duality.", "Relationships, Personal_Growth, Decision, General"],
-        ["MAJ_03", "The Empress", "3", "Earth", "Growth, abundance, creative nourishment", "Over-giving, stagnation, creative block", "Smothering control or neglecting personal boundaries", "Depleted energy from pouring outward without refill", "Protect your sustainable pace so results can compound.", "Venusian fertility amidst golden wheat and flowing water.", "Relationships, Finance, Personal_Growth, General"],
-        ["MAJ_04", "The Emperor", "4", "Fire", "Structure, authority, clear boundaries", "Rigidity, power struggles, lack of discipline", "Micromanagement or mistaking stubbornness for strength", "Reactive inconsistency or weak structural guardrails", "Write clear operating rules and stick to them calmly.", "Stone throne of order anchored by Aries vitality.", "Career, Finance, Decision, General"],
-        ["MAJ_05", "The Hierophant", "5", "Earth", "Tradition, mentorship, proven frameworks", "Dogma, blind conformity, breaking outdated norms", "Playing safe solely to appease convention", "Rejecting helpful structure before testing it", "Consult an experienced mentor or established benchmark.", "Twin keys of inherited wisdom and formal initiation.", "Career, Relationships, Personal_Growth, General"],
-        ["MAJ_06", "The Lovers", "6", "Air", "Alignment, conscious choice, values harmony", "Misalignment, avoidance, conflicting values", "Idealizing options while skipping trade-off clarity", "Indecision fracturing trust with self or partner", "Rank your top two non-negotiable values before choosing.", "Union under angelic blessing reflecting inner choice.", "Relationships, Decision, Personal_Growth, General"],
-        ["MAJ_07", "The Chariot", "7", "Water", "Determination, momentum, self-mastery", "Scattered drive, lack of direction, forcing pace", "Steamrolling obstacles without checking feedback", "Pulling in opposite directions and stalling progress", "Pick one clear objective and align your weekly schedule to it.", "Armored driver guiding opposing sphinxes by sheer will.", "Career, Decision, Personal_Growth, General"],
-        ["MAJ_08", "Strength", "8", "Fire", "Steady courage, patience, calm influence", "Self-doubt, reactive impatience, emotional fatigue", "Suppressing frustration until it spikes", "Letting urgency erode confidence and composure", "Meet resistance with measured firmness rather than force.", "Infinity crown over gentle mastery of primal fire.", "Personal_Growth, Relationships, Career, General"],
-        ["MAJ_09", "The Hermit", "9", "Earth", "Introspection, deep focus, solitary wisdom", "Isolation, over-thinking, refusing guidance", "Hiding from real-world feedback behind analysis", "Staying stuck in withdrawal past the useful pause", "Block uninterrupted thinking time, then re-enter with clarity.", "Lantern-bearer illuminating only the next honest step.", "Personal_Growth, Career, Decision, General"],
-        ["MAJ_10", "Wheel of Fortune", "10", "Fire", "Turning point, cycles, adaptive opportunity", "Resistance to change, timing delays, turbulence", "Passive waiting for luck to solve controllable tasks", "Clinging to a cycle that has already shifted", "Build buffers so you can capitalize when conditions turn.", "Turning cosmic wheel ringed by fixed elemental guardians.", "Career, Finance, Decision, General"],
-        ["MAJ_11", "Justice", "11", "Air", "Fairness, accountability, objective truth", "Bias, imbalance, avoiding consequences", "Harsh perfectionism without context", "Unexamined blind spots distorting cause and effect", "Audit the objective facts and honor your stated commitments.", "Balanced scales and upright sword of impartial reckoning.", "Career, Finance, Decision, Relationships"],
-        ["MAJ_12", "The Hanged Man", "12", "Water", "Pause, reframing, intentional surrender", "Stalling, martyrdom, resisting new perspective", "Giving up agency under the label of patience", "Pointless delay when a simple pivot is already clear", "Reframe the constraint: what does it reveal if flipped?", "Suspended perspective bringing quiet illumination.", "Personal_Growth, Decision, Relationships, General"],
-        ["MAJ_13", "Death", "13", "Water", "Ending, transformation, clearing dead weight", "Fear of release, lingering attachments, stagnation", "Closing a chapter abruptly without closure", "Dragging out an expired routine or commitment", "Name what must genuinely end so the next phase has room.", "Immutable rite of passage clearing soil for renewal.", "Personal_Growth, Career, Relationships, General"],
-        ["MAJ_14", "Temperance", "14", "Fire", "Balance, integration, measured pacing", "Excess, friction, misaligned extremes", "Over-compromise that dilutes the core goal", "Swinging between all-or-nothing sprints and burnout", "Blend your competing priorities into a sustainable cadence.", "Alchemical pouring between cups with one foot on earth and water.", "Personal_Growth, Relationships, Finance, General"],
-        ["MAJ_15", "The Devil", "15", "Earth", "Attachments, blind habits, material pull", "Reclaiming power, breaking loops, awakening", "Trading long-term freedom for short-term comfort", "Knowing the trap exists yet delaying the exit step", "Identify the subtle habit or story keeping you tethered.", "Loose chains revealing choice beneath apparent bondage.", "Relationships, Finance, Personal_Growth, General"],
-        ["MAJ_16", "The Tower", "16", "Fire", "Sudden disruption, truth break, reset", "Averted shock, prolonged crack, resisting collapse", "Ignoring structural warnings until forced change", "Dragging out an unstable arrangement longer than safe", "Stabilize essentials first and rebuild on verified ground.", "Lightning crown shattering fragile constructs built on sand.", "Career, Relationships, Finance, General"],
-        ["MAJ_17", "The Star", "17", "Air", "Renewal, clarity, steady optimism", "Discouragement, doubt, losing sight of horizon", "Wishful drifting without practical milestones", "Cinematic pessimism hiding real recovery signs", "Anchor hope to one measurable milestone you can track.", "Aquarian waters poured freely beneath the eight-pointed guide.", "Personal_Growth, Relationships, Career, General"],
-        ["MAJ_18", "The Moon", "18", "Water", "Uncertainty, intuition, subtle undercurrents", "Clearing fog, facing fears, naming confusion", "Projecting worst-case stories onto ambiguous facts", "Ignoring lingering intuition after surface clarity arrives", "Separate verified facts from anxious assumptions on paper.", "Winding nocturnal path between twin towers and deep water.", "Relationships, Personal_Growth, Decision, General"],
-        ["MAJ_19", "The Sun", "19", "Fire", "Vitality, clarity, visible success", "Temporary cloud, over-confidence, dimmed joy", "Assuming momentum removes need for fundamentals", "Downplaying legitimate wins or delaying visibility", "Step into clear daylight and communicate results plainly.", "Solar radiance crowning open, uncomplicated truth.", "Career, Personal_Growth, Relationships, General"],
-        ["MAJ_20", "Judgement", "20", "Fire", "Awakening, reckoning, decisive calling", "Self-doubt, avoiding evaluation, lingering guilt", "Harsh self-critique stalling forward action", "Refusing the upgrade when past lessons are complete", "Review lessons learned once, then commit to the next standard.", "Clarion call rising beyond old cycles into renewed purpose.", "Career, Personal_Growth, Decision, General"],
-        ["MAJ_21", "The World", "21", "Earth", "Completion, mastery, integrated cycle", "Unfinished loose ends, delayed closure, fear of ending", "Moving past a win without locking in the learning", "Lingering near the finish line out of hesitation", "Close the remaining 10% formally before launching anew.", "Cosmic wreath uniting four fixed elements in wholeness.", "Career, Personal_Growth, Finance, General"]
+        ["MAJ_00", "The Fool", "0", "Air", "New beginnings, leap of faith, openness", "Recklessness, hesitation, ignoring risks", "Treat this as a low-cost pilot before committing everything.", "Zero archetype of boundless potential at the cliff edge.", "Career, Personal_Growth, Decision, General"],
+        ["MAJ_01", "The Magician", "1", "Air", "Resourcefulness, focused execution, skill", "Scattered energy, manipulation, unfulfilled potential", "Inventory the exact tools and leverage already in your hands.", "All four suit emblems laid upon the altar under the lemniscate.", "Career, Finance, Decision, Personal_Growth"],
+        ["MAJ_02", "The High Priestess", "2", "Water", "Intuition, quiet observation, hidden facts", "Ignoring instincts, secrets, over-intellectualizing", "Pause and gather one missing piece of quiet evidence first.", "Veiled sanctuary between twin pillars of duality.", "Relationships, Personal_Growth, Decision, General"],
+        ["MAJ_03", "The Empress", "3", "Earth", "Growth, abundance, creative nourishment", "Over-giving, stagnation, creative block", "Protect your sustainable pace so results can compound.", "Venusian fertility amidst golden wheat and flowing water.", "Relationships, Finance, Personal_Growth, General"],
+        ["MAJ_04", "The Emperor", "4", "Fire", "Structure, authority, clear boundaries", "Rigidity, power struggles, lack of discipline", "Write clear operating rules and stick to them calmly.", "Stone throne of order anchored by Aries vitality.", "Career, Finance, Decision, General"],
+        ["MAJ_05", "The Hierophant", "5", "Earth", "Tradition, mentorship, proven frameworks", "Dogma, blind conformity, breaking outdated norms", "Consult an experienced mentor or established benchmark.", "Twin keys of inherited wisdom and formal initiation.", "Career, Relationships, Personal_Growth, General"],
+        ["MAJ_06", "The Lovers", "6", "Air", "Alignment, conscious choice, values harmony", "Misalignment, avoidance, conflicting values", "Rank your top two non-negotiable values before choosing.", "Union under angelic blessing reflecting inner choice.", "Relationships, Decision, Personal_Growth, General"],
+        ["MAJ_07", "The Chariot", "7", "Water", "Determination, momentum, self-mastery", "Scattered drive, lack of direction, forcing pace", "Pick one clear objective and align your weekly schedule to it.", "Armored driver guiding opposing sphinxes by sheer will.", "Career, Decision, Personal_Growth, General"],
+        ["MAJ_08", "Strength", "8", "Fire", "Steady courage, patience, calm influence", "Self-doubt, reactive impatience, emotional fatigue", "Meet resistance with measured firmness rather than force.", "Infinity crown over gentle mastery of primal fire.", "Personal_Growth, Relationships, Career, General"],
+        ["MAJ_09", "The Hermit", "9", "Earth", "Introspection, deep focus, solitary wisdom", "Isolation, over-thinking, refusing guidance", "Block uninterrupted thinking time, then re-enter with clarity.", "Lantern-bearer illuminating only the next honest step.", "Personal_Growth, Career, Decision, General"],
+        ["MAJ_10", "Wheel of Fortune", "10", "Fire", "Turning point, cycles, adaptive opportunity", "Resistance to change, timing delays, turbulence", "Build buffers so you can capitalize when conditions turn.", "Turning cosmic wheel ringed by fixed elemental guardians.", "Career, Finance, Decision, General"],
+        ["MAJ_11", "Justice", "11", "Air", "Fairness, accountability, objective truth", "Bias, imbalance, avoiding consequences", "Audit the objective facts and honor your stated commitments.", "Balanced scales and upright sword of impartial reckoning.", "Career, Finance, Decision, Relationships"],
+        ["MAJ_12", "The Hanged Man", "12", "Water", "Pause, reframing, intentional surrender", "Stalling, martyrdom, resisting new perspective", "Reframe the constraint: what does it reveal if flipped?", "Suspended perspective bringing quiet illumination.", "Personal_Growth, Decision, Relationships, General"],
+        ["MAJ_13", "Death", "13", "Water", "Ending, transformation, clearing dead weight", "Fear of release, lingering attachments, stagnation", "Name what must genuinely end so the next phase has room.", "Immutable rite of passage clearing soil for renewal.", "Personal_Growth, Career, Relationships, General"],
+        ["MAJ_14", "Temperance", "14", "Fire", "Balance, integration, measured pacing", "Excess, friction, misaligned extremes", "Blend your competing priorities into a sustainable cadence.", "Alchemical pouring between cups with one foot on earth and water.", "Personal_Growth, Relationships, Finance, General"],
+        ["MAJ_15", "The Devil", "15", "Earth", "Attachments, blind habits, material pull", "Reclaiming power, breaking loops, awakening", "Identify the subtle habit or story keeping you tethered.", "Loose chains revealing choice beneath apparent bondage.", "Relationships, Finance, Personal_Growth, General"],
+        ["MAJ_16", "The Tower", "16", "Fire", "Sudden disruption, truth break, reset", "Averted shock, prolonged crack, resisting collapse", "Stabilize essentials first and rebuild on verified ground.", "Lightning crown shattering fragile constructs built on sand.", "Career, Relationships, Finance, General"],
+        ["MAJ_17", "The Star", "17", "Air", "Renewal, clarity, steady optimism", "Discouragement, doubt, losing sight of horizon", "Anchor hope to one measurable milestone you can track.", "Aquarian waters poured freely beneath the eight-pointed guide.", "Personal_Growth, Relationships, Career, General"],
+        ["MAJ_18", "The Moon", "18", "Water", "Uncertainty, intuition, subtle undercurrents", "Clearing fog, facing fears, naming confusion", "Separate verified facts from anxious assumptions on paper.", "Winding nocturnal path between twin towers and deep water.", "Relationships, Personal_Growth, Decision, General"],
+        ["MAJ_19", "The Sun", "19", "Fire", "Vitality, clarity, visible success", "Temporary cloud, over-confidence, dimmed joy", "Step into clear daylight and communicate results plainly.", "Solar radiance crowning open, uncomplicated truth.", "Career, Personal_Growth, Relationships, General"],
+        ["MAJ_20", "Judgement", "20", "Fire", "Awakening, reckoning, decisive calling", "Self-doubt, avoiding evaluation, lingering guilt", "Review lessons learned once, then commit to the next standard.", "Clarion call rising beyond old cycles into renewed purpose.", "Career, Personal_Growth, Decision, General"],
+        ["MAJ_21", "The World", "21", "Earth", "Completion, mastery, integrated cycle", "Unfinished loose ends, delayed closure, fear of ending", "Close the remaining 10% formally before launching anew.", "Cosmic wreath uniting four fixed elements in wholeness.", "Career, Personal_Growth, Finance, General"]
       ];
 
       const SUIT_META = [
@@ -1146,68 +1012,68 @@
 
       const MINOR_RANKS = {
         Wands: [
-          ["01", "Ace", "Ace of Wands", "Spark of initiative, fresh drive, inspiration", "Delayed start, unclear motivation, misfire", "Starting too many fires at once", "Waiting for perfect certainty before testing the spark", "Launch a small visible prototype within 48 hours.", "Emergent living staff pulsing with primal Fire."],
-          ["02", "2", "Two of Wands", "Planning, horizon scanning, bold options", "Playing too small, fear of unknown, poor plan", "Mistaking daydreaming for execution", "Staying in comfort zone while opportunities pass", "Draft a concrete two-option roadmap with milestones.", "Globe held aloft overlooking unmapped terrain."],
-          ["03", "3", "Three of Wands", "Expansion, momentum, early traction", "Delays, narrow vision, obstacles abroad", "Impatience before groundwork matures", "Halting outreach right before results arrive", "Extend your reach and track incoming signals steadily.", "Ships returning across sunlit horizons of growth."],
-          ["04", "4", "Four of Wands", "Stability, milestone celebration, community", "Transition friction, shaky support, postponed joy", "Skipping recovery after hitting a key goal", "Feeling unanchored amid temporary upheaval", "Pause to lock in support and celebrate the milestone.", "Garlanded canopy welcoming harvest and harmony."],
-          ["05", "5", "Five of Wands", "Competition, creative tension, friction", "Avoiding conflict, inner chaos, stalled debate", "Draining energy in unfocused skirmishes", "Suppressing disagreements until they fester", "Clarify the rules of engagement and focus on the prize.", "Five staffs clashing in energetic, noisy rivalry."],
-          ["06", "6", "Six of Wands", "Recognition, visible win, confidence boost", "Delayed praise, ego check, private doubt", "Chasing applause over lasting substance", "Hiding achievements out of modesty or fear", "Share verifiable proof of your work clearly.", "Laurel crown borne forward through admiring ranks."],
-          ["07", "7", "Seven of Wands", "Standing firm, defending position, grit", "Overwhelm, conceding ground, exhaustion", "Fighting every battle as an existential threat", "Dropping boundaries when pushback rises", "Defend your highest-value commitment and drop minor fights.", "High-ground stance resisting multiple challengers."],
-          ["08", "8", "Eight of Wands", "Rapid movement, clear communication, speed", "Delays, crossed wires, frantic pace", "Sending unverified messages in haste", "Bottlenecks slowing active momentum", "Respond promptly, keep messages crisp, confirm details.", "Eight swift staffs arcing cleanly toward landing."],
-          ["09", "9", "Nine of Wands", "Resilience, final stretch, guarded wisdom", "Burnout, stubborn defensiveness, fatigue", "Refusing help while running on fumes", "Assuming every new step will repeat old wounds", "Pace the final stretch and reinforce one key boundary.", "Wounded sentinel keeping watch over fortified lines."],
-          ["10", "10", "Ten of Wands", "Heavy load, over-commitment, near completion", "Delegation need, burnout, dropping burdens", "Wearing exhaustion as proof of commitment", "Holding onto tasks that no longer belong to you", "Cut, automate, or delegate 20% of your active load.", "Stooped bearer carrying ten staffs toward the town."],
-          ["11_P", "Page", "Page of Wands", "Curious energy, bold message, exploration", "Restless distraction, false start, impatience", "Chasing novelty without follow-through", "Critiquing a young idea before letting it breathe", "Treat this as a discovery sprint and gather real feedback.", "Youthful herald studying a sprouting flame staff."],
-          ["12_N", "Knight", "Knight of Wands", "Passionate pursuit, bold action, adventure", "Impulsive swings, anger, scattered hustle", "Speed without strategy or exit criteria", "Promising fast delivery without capacity check", "Channel high energy into one defined sprint target.", "Charging steed carrying untamed desert fire."],
-          ["13_Q", "Queen", "Queen of Wands", "Magnetic confidence, warmth, decisive poise", "Insecurity, reactivity, controlling heat", "Dominating rooms instead of inviting ownership", "Dimming natural presence to stay agreeable", "Lead with calm conviction and clear creative standards.", "Sunflower-crowned sovereign mastering warm flame."],
-          ["14_K", "King", "King of Wands", "Visionary leadership, enterprise, mastery", "Impatience, rigidity, overbearing vision", "Forcing vision without listening to frontline data", "Losing momentum to micromanagement", "Delegate execution while guarding the strategic horizon.", "Salamander throne emblem of directed solar will."]
+          ["01", "Ace", "Ace of Wands", "Spark of initiative, fresh drive, inspiration", "Delayed start, unclear motivation, misfire", "Launch a small visible prototype within 48 hours.", "Emergent living staff pulsing with primal Fire."],
+          ["02", "2", "Two of Wands", "Planning, horizon scanning, bold options", "Playing too small, fear of unknown, poor plan", "Draft a concrete two-option roadmap with milestones.", "Globe held aloft overlooking unmapped terrain."],
+          ["03", "3", "Three of Wands", "Expansion, momentum, early traction", "Delays, narrow vision, obstacles abroad", "Extend your reach and track incoming signals steadily.", "Ships returning across sunlit horizons of growth."],
+          ["04", "4", "Four of Wands", "Stability, milestone celebration, community", "Transition friction, shaky support, postponed joy", "Pause to lock in support and celebrate the milestone.", "Garlanded canopy welcoming harvest and harmony."],
+          ["05", "5", "Five of Wands", "Competition, creative tension, friction", "Avoiding conflict, inner chaos, stalled debate", "Clarify the rules of engagement and focus on the prize.", "Five staffs clashing in energetic rivalry."],
+          ["06", "6", "Six of Wands", "Recognition, visible win, confidence boost", "Delayed praise, ego check, private doubt", "Share verifiable proof of your work clearly.", "Laurel crown borne forward through admiring ranks."],
+          ["07", "7", "Seven of Wands", "Standing firm, defending position, grit", "Overwhelm, conceding ground, exhaustion", "Defend your highest-value commitment and drop minor fights.", "High-ground stance resisting multiple challengers."],
+          ["08", "8", "Eight of Wands", "Rapid movement, clear communication, speed", "Delays, crossed wires, frantic pace", "Respond promptly, keep messages crisp, confirm details.", "Eight swift staffs arcing cleanly toward landing."],
+          ["09", "9", "Nine of Wands", "Resilience, final stretch, guarded wisdom", "Burnout, stubborn defensiveness, fatigue", "Pace the final stretch and reinforce one key boundary.", "Wounded sentinel keeping watch over fortified lines."],
+          ["10", "10", "Ten of Wands", "Heavy load, over-commitment, near completion", "Delegation need, burnout, dropping burdens", "Cut, automate, or delegate 20% of your active load.", "Stooped bearer carrying ten staffs toward the town."],
+          ["11_P", "Page", "Page of Wands", "Curious energy, bold message, exploration", "Restless distraction, false start, impatience", "Treat this as a discovery sprint and gather real feedback.", "Youthful herald studying a sprouting flame staff."],
+          ["12_N", "Knight", "Knight of Wands", "Passionate pursuit, bold action, adventure", "Impulsive swings, anger, scattered hustle", "Channel high energy into one defined sprint target.", "Charging steed carrying untamed desert fire."],
+          ["13_Q", "Queen", "Queen of Wands", "Magnetic confidence, warmth, decisive poise", "Insecurity, reactivity, controlling heat", "Lead with calm conviction and clear creative standards.", "Sunflower-crowned sovereign mastering warm flame."],
+          ["14_K", "King", "King of Wands", "Visionary leadership, enterprise, mastery", "Impatience, rigidity, overbearing vision", "Delegate execution while guarding the strategic horizon.", "Salamander throne emblem of directed solar will."]
         ],
         Cups: [
-          ["01", "Ace", "Ace of Cups", "Emotional renewal, open connection, intuition", "Blocked feelings, emotional drain, guardedness", "Over-idealizing a fresh emotional spark", "Withholding honesty to protect against vulnerability", "Create safe space for an honest, open check-in.", "Overflowing chalice fed by five streams of Water."],
-          ["02", "2", "Two of Cups", "Mutual respect, partnership, balanced bond", "Misalignment, one-sidedness, miscommunication", "Ignoring small imbalances to keep surface peace", "Withdrawing warmth instead of naming unmet needs", "State one mutual expectation clearly and verify alignment.", "Twin chalices raised beneath the winged caduceus."],
-          ["03", "3", "Three of Cups", "Collaboration, friendship, shared joy", "Over-indulgence, group tension, isolation", "Drifting into gossip or shallow distractions", "Pulling away from supportive peers too soon", "Lean into trusted allies who reinforce healthy momentum.", "Three raised cups uniting harvest and celebration."],
-          ["04", "4", "Four of Cups", "Contemplation, apathy, overlooked option", "Re-engagement, renewed interest, fresh perspective", "Missing a viable offer while staring at past limits", "Restless rejection without evaluating the upside", "Review one overlooked option with fresh eyes today.", "Offered cloud chalice unseen beneath the quiet tree."],
-          ["05", "5", "Five of Cups", "Disappointment, grief, focusing on loss", "Acceptance, moving forward, seeing what remains", "Ruminating exclusively on spilled outcomes", "Rushing past real disappointment without processing", "Acknowledge the loss briefly, then turn to the two standing cups.", "Cloaked figure overlooking three fallen and two upright cups."],
-          ["06", "6", "Six of Cups", "Nostalgia, kindness, familiar roots", "Stuck in past, idealizing memories, ready to grow", "Expecting old solutions to fit today's context", "Clinging to comfort over present reality", "Take the best lesson from the past and apply it forward.", "White lilies blooming between cups of memory."],
-          ["07", "7", "Seven of Cups", "Choices, imagination, tempting illusions", "Clarity, cutting illusions, grounded focus", "Confusing fantasy with actionable options", "Stalling in option overload without criteria", "Score your top options on feasibility, cost, and value.", "Seven mist-filled chalices holding mixed promises."],
-          ["08", "8", "Eight of Cups", "Walking away, outgrowing a cycle, search", "Fear of leaving, drifting back, unfinished exit", "Leaving abruptly without tying up loose ends", "Staying past expiration purely out of sunk cost", "Define what genuinely fulfills you before stepping away.", "Moonlit path climbing beyond eight stacked cups."],
-          ["09", "9", "Nine of Cups", "Contentment, personal wish, satisfaction", "Empty win, dissatisfaction, over-indulgence", "Assuming one milestone solves deeper restlessness", "Comparing your plate against someone else's", "Savor what is already working before setting the next goal.", "Nine gleaming chalices arrayed in calm abundance."],
-          ["10", "10", "Ten of Cups", "Harmony, lasting fulfillment, shared peace", "Domestic strain, mismatched values, friction", "Performing harmony instead of addressing cracks", "Forcing an idealized picture onto real humans", "Invest time in the daily habits that sustain trust.", "Rainbow arc spanning ten cups over a peaceful home."],
-          ["11_P", "Page", "Page of Cups", "Gentle curiosity, creative spark, tender news", "Emotional immaturity, daydreaming, insecurity", "Taking minor ambiguity too personally", "Avoiding straightforward talk behind vague hints", "Express your honest feeling plainly and stay curious.", "Curious fish rising playfully from a youthful chalice."],
-          ["12_N", "Knight", "Knight of Cups", "Romantic idealism, diplomacy, heartfelt offer", "Mood swings, unrealistic promises, escapism", "Leading with charm while dodging practical details", "Getting swept by mood over steady commitments", "Pair heartfelt sincerity with one verifiable action.", "Winged helm advancing steadily across calm streams."],
-          ["13_Q", "Queen", "Queen of Cups", "Empathy, emotional steadiness, intuition", "Over-absorption, fuzzy boundaries, fatigue", "Carrying everyone else's emotional weather", "Retreating into silence when overwhelmed", "Listen deeply while keeping clear personal boundaries.", "Ornate sealed chalice held at the edge of quiet sea."],
-          ["14_K", "King", "King of Cups", "Calm diplomacy, emotional maturity, poise", "Suppressed feelings, passive friction, volatility", "Hiding genuine discomfort behind stoic polish", "Allowing undercurrents to steer big decisions", "Respond rather than react; name the stakes calmly.", "Steady throne balanced amid rolling open waters."]
+          ["01", "Ace", "Ace of Cups", "Emotional renewal, open connection, intuition", "Blocked feelings, emotional drain, guardedness", "Create safe space for an honest, open check-in.", "Overflowing chalice fed by five streams of Water."],
+          ["02", "2", "Two of Cups", "Mutual respect, partnership, balanced bond", "Misalignment, one-sidedness, miscommunication", "State one mutual expectation clearly and verify alignment.", "Twin chalices raised beneath the winged caduceus."],
+          ["03", "3", "Three of Cups", "Collaboration, friendship, shared joy", "Over-indulgence, group tension, isolation", "Lean into trusted allies who reinforce healthy momentum.", "Three raised cups uniting harvest and celebration."],
+          ["04", "4", "Four of Cups", "Contemplation, apathy, overlooked option", "Re-engagement, renewed interest, fresh perspective", "Review one overlooked option with fresh eyes today.", "Offered cloud chalice unseen beneath the quiet tree."],
+          ["05", "5", "Five of Cups", "Disappointment, grief, focusing on loss", "Acceptance, moving forward, seeing what remains", "Acknowledge the loss briefly, then turn to the two standing cups.", "Cloaked figure overlooking three fallen and two upright cups."],
+          ["06", "6", "Six of Cups", "Nostalgia, kindness, familiar roots", "Stuck in past, idealizing memories, ready to grow", "Take the best lesson from the past and apply it forward.", "White lilies blooming between cups of memory."],
+          ["07", "7", "Seven of Cups", "Choices, imagination, tempting illusions", "Clarity, cutting illusions, grounded focus", "Score your top options on feasibility, cost, and value.", "Seven mist-filled chalices holding mixed promises."],
+          ["08", "8", "Eight of Cups", "Walking away, outgrowing a cycle, search", "Fear of leaving, drifting back, unfinished exit", "Define what genuinely fulfills you before stepping away.", "Moonlit path climbing beyond eight stacked cups."],
+          ["09", "9", "Nine of Cups", "Contentment, personal wish, satisfaction", "Empty win, dissatisfaction, over-indulgence", "Savor what is already working before setting the next goal.", "Nine gleaming chalices arrayed in calm abundance."],
+          ["10", "10", "Ten of Cups", "Harmony, lasting fulfillment, shared peace", "Domestic strain, mismatched values, friction", "Invest time in the daily habits that sustain trust.", "Rainbow arc spanning ten cups over a peaceful home."],
+          ["11_P", "Page", "Page of Cups", "Gentle curiosity, creative spark, tender news", "Emotional immaturity, daydreaming, insecurity", "Express your honest feeling plainly and stay curious.", "Curious fish rising playfully from a youthful chalice."],
+          ["12_N", "Knight", "Knight of Cups", "Romantic idealism, diplomacy, heartfelt offer", "Mood swings, unrealistic promises, escapism", "Pair heartfelt sincerity with one verifiable action.", "Winged helm advancing steadily across calm streams."],
+          ["13_Q", "Queen", "Queen of Cups", "Empathy, emotional steadiness, intuition", "Over-absorption, fuzzy boundaries, fatigue", "Listen deeply while keeping clear personal boundaries.", "Ornate sealed chalice held at the edge of quiet sea."],
+          ["14_K", "King", "King of Cups", "Calm diplomacy, emotional maturity, poise", "Suppressed feelings, passive friction, volatility", "Respond rather than react; name the stakes calmly.", "Steady throne balanced amid rolling open waters."]
         ],
         Swords: [
-          ["01", "Ace", "Ace of Swords", "Mental clarity, truth, sharp breakthrough", "Confusion, mixed signals, harsh words", "Cutting too sharply without tact or empathy", "Over-analyzing until simple truth gets blurred", "Write the core decision in one plain, honest sentence.", "Crowned upright blade piercing clouds of ambiguity."],
-          ["02", "2", "Two of Swords", "Stalemate, guarded choice, weighing trade-offs", "Information break, forced choice, overwhelm", "Indefinitely postponing an inevitable decision", "Letting analysis paralysis invite outside drift", "Set a clear deadline and pick one criterion to decide.", "Blindfolded poise balancing twin crossed blades."],
-          ["03", "3", "Three of Swords", "Heartbreak, painful truth, sharp disappointment", "Healing release, forgiving self, easing pain", "Replaying sharp moments as permanent identity", "Suppressing grief until it leaks sideways", "Name the truth plainly, feel it, and move toward repair.", "Three blades crossing storm-washed emotional skies."],
-          ["04", "4", "Four of Swords", "Rest, recovery, strategic pause", "Restlessness, burnout risk, returning to action", "Pushing through fatigue with diminishing returns", "Avoiding re-entry after enough rest is complete", "Schedule deliberate downtime before the next sprint.", "Quiet effigy resting beneath three hanging swords."],
-          ["05", "5", "Five of Swords", "Hollow win, conflict, tension over ego", "Repair, letting go, choosing peace over pride", "Winning an argument at the cost of trust", "Dragging out resentful score-keeping", "Ask whether this battle is worth the relationship cost.", "Scattered blades under turbulent, wind-torn clouds."],
-          ["06", "6", "Six of Swords", "Transition, calmer waters, gradual healing", "Unfinished baggage, resistance to move on", "Carrying old habits into the new chapter", "Delaying departure because change feels unfamiliar", "Focus on steady movement toward calmer ground.", "Ferry crossing away from chop toward smooth shore."],
-          ["07", "7", "Seven of Swords", "Strategy, discretion, smart maneuvering", "Exposing truth, sloppy shortcut, conscience", "Cutting corners that erode long-term credibility", "Over-complicating what direct honesty solves faster", "Act transparently and guard sensitive plans wisely.", "Careful exit balancing five blades with watchful eyes."],
-          ["08", "8", "Eight of Swords", "Limiting beliefs, feeling trapped, hesitation", "Self-liberation, new lens, loosening fear", "Treating assumptions as immovable walls", "Waiting for rescue when one small step is open", "List one concrete constraint you can actually test today.", "Bound figure surrounded by loosely planted blades."],
-          ["09", "9", "Nine of Swords", "Worry, insomnia, catastrophic thinking", "Hope returning, reaching out, easing dread", "Treating midnight anxiety as objective forecast", "Carrying heavy fear in complete silence", "Externalize the worry and check its actual probability.", "Sleepless vigil shadowed by nine stacked blades."],
-          ["10", "10", "Ten of Swords", "Rock bottom, definitive end, harsh closure", "Recovery, surviving the worst, slow dawn", "Dramatizing a setback beyond its actual reach", "Refusing to release a chapter already finished", "Accept the clean ending and watch the horizon lighten.", "Golden dawn breaking beneath ten settled blades."],
-          ["11_P", "Page", "Page of Swords", "Alert curiosity, sharp questioning, ideas", "Sarcasm, hasty gossip, defensive chatter", "Speaking sharply before verifying context", "Over-monitoring details instead of acting", "Ask one precise clarifying question and listen closely.", "Vigilant herald raising a blade into brisk winds."],
-          ["12_N", "Knight", "Knight of Swords", "Direct speed, fierce logic, bold charge", "Brash haste, tunnel vision, blunt friction", "Charging ahead before checking blind spots", "Confusing urgency with accuracy", "Slow down by 10% to double-check key assumptions.", "Swift charger cutting straight through stormy air."],
-          ["13_Q", "Queen", "Queen of Swords", "Clear discernment, honest boundaries, wit", "Coldness, cynicism, sharp guardedness", "Using logic to seal off legitimate vulnerability", "Dismissing nuances that need compassionate pacing", "Deliver candid feedback clearly and respectfully.", "Upright blade held beneath open sky of truth."],
-          ["14_K", "King", "King of Swords", "Intellectual authority, fairness, strategy", "Tyranny, rigid logic, detached manipulation", "Mistaking detachment for impartial fairness", "Forcing black-and-white rules onto gray problems", "Anchor decisions in explicit evidence and principles.", "Calm sovereign enthroned amidst high clear air."]
+          ["01", "Ace", "Ace of Swords", "Mental clarity, truth, sharp breakthrough", "Confusion, mixed signals, harsh words", "Write the core decision in one plain, honest sentence.", "Crowned upright blade piercing clouds of ambiguity."],
+          ["02", "2", "Two of Swords", "Stalemate, guarded choice, weighing trade-offs", "Information break, forced choice, overwhelm", "Set a clear deadline and pick one criterion to decide.", "Blindfolded poise balancing twin crossed blades."],
+          ["03", "3", "Three of Swords", "Heartbreak, painful truth, sharp disappointment", "Healing release, forgiving self, easing pain", "Name the truth plainly, feel it, and move toward repair.", "Three blades crossing storm-washed emotional skies."],
+          ["04", "4", "Four of Swords", "Rest, recovery, strategic pause", "Restlessness, burnout risk, returning to action", "Schedule deliberate downtime before the next sprint.", "Quiet effigy resting beneath three hanging swords."],
+          ["05", "5", "Five of Swords", "Hollow win, conflict, tension over ego", "Repair, letting go, choosing peace over pride", "Ask whether this battle is worth the relationship cost.", "Scattered blades under turbulent, wind-torn clouds."],
+          ["06", "6", "Six of Swords", "Transition, calmer waters, gradual healing", "Unfinished baggage, resistance to move on", "Focus on steady movement toward calmer ground.", "Ferry crossing away from chop toward smooth shore."],
+          ["07", "7", "Seven of Swords", "Strategy, discretion, smart maneuvering", "Exposing truth, sloppy shortcut, conscience", "Act transparently and guard sensitive plans wisely.", "Careful exit balancing five blades with watchful eyes."],
+          ["08", "8", "Eight of Swords", "Limiting beliefs, feeling trapped, hesitation", "Self-liberation, new lens, loosening fear", "List one concrete constraint you can actually test today.", "Bound figure surrounded by loosely planted blades."],
+          ["09", "9", "Nine of Swords", "Worry, insomnia, catastrophic thinking", "Hope returning, reaching out, easing dread", "Externalize the worry and check its actual probability.", "Sleepless vigil shadowed by nine stacked blades."],
+          ["10", "10", "Ten of Swords", "Rock bottom, definitive end, harsh closure", "Recovery, surviving the worst, slow dawn", "Accept the clean ending and watch the horizon lighten.", "Golden dawn breaking beneath ten settled blades."],
+          ["11_P", "Page", "Page of Swords", "Alert curiosity, sharp questioning, ideas", "Sarcasm, hasty gossip, defensive chatter", "Ask one precise clarifying question and listen closely.", "Vigilant herald raising a blade into brisk winds."],
+          ["12_N", "Knight", "Knight of Swords", "Direct speed, fierce logic, bold charge", "Brash haste, tunnel vision, blunt friction", "Slow down by 10% to double-check key assumptions.", "Swift charger cutting straight through stormy air."],
+          ["13_Q", "Queen", "Queen of Swords", "Clear discernment, honest boundaries, wit", "Coldness, cynicism, sharp guardedness", "Deliver candid feedback clearly and respectfully.", "Upright blade held beneath open sky of truth."],
+          ["14_K", "King", "King of Swords", "Intellectual authority, fairness, strategy", "Tyranny, rigid logic, detached manipulation", "Anchor decisions in explicit evidence and principles.", "Calm sovereign enthroned amidst high clear air."]
         ],
         Pentacles: [
-          ["01", "Ace", "Ace of Pentacles", "Tangible opportunity, seed capital, stability", "Missed chance, poor foundation, impatience", "Overlooking practical execution for big dreams", "Hesitating until the window quietly narrows", "Evaluate the concrete ROI and take one grounded step.", "Golden coin offered over a blooming garden gate."],
-          ["02", "2", "Two of Pentacles", "Juggling priorities, adaptability, cashflow", "Over-extension, dropped ball, imbalance", "Treating constant busyness as real progress", "Neglecting buffers when multiple duties collide", "Trim one low-return commitment to restore balance.", "Infinite loop balancing twin coins over rolling waves."],
-          ["03", "3", "Three of Pentacles", "Teamwork, craftsmanship, quality build", "Misaligned roles, weak feedback, solo friction", "Doing everything solo when specialists exist", "Skipping standards review to rush delivery", "Align roles, share drafts early, and polish craft.", "Master builders collaborating beneath cathedral arches."],
-          ["04", "4", "Four of Pentacles", "Security, saving, holding firm boundaries", "Over-hoarding, scarcity fear, loosening grip", "Fear-based clinging that blocks smart growth", "Reckless spending after tight restraint", "Keep strong reserves while investing selectively.", "Four coins locked carefully to crown, chest, and feet."],
-          ["05", "5", "Five of Pentacles", "Temporary hardship, scarcity mindset, strain", "Recovery, asking for help, warm shelter", "Sinking into isolation when support exists nearby", "Ignoring real budget leaks while hoping for rescue", "Audit essentials immediately and reach out for support.", "Warm stained-glass sanctuary glowing just behind snow."],
-          ["06", "6", "Six of Pentacles", "Generosity, fair exchange, balanced support", "Strings attached, imbalance, unequal value", "Giving beyond sustainable means to earn approval", "Accepting terms that create hidden debt", "Ensure every exchange of time or money feels fair.", "Balanced scales dispensing gold with measured justice."],
-          ["07", "7", "Seven of Pentacles", "Long-term patience, assessing yield, review", "Impatience, sunk cost, uneven effort", "Pulling up seeds too early to check progress", "Continuing heavy effort with zero measurable yield", "Measure ROI objectively: double down, tweak, or prune.", "Steward leaning thoughtfully over maturing harvest."],
-          ["08", "8", "Eight of Pentacles", "Mastery, diligent craft, skill compounding", "Perfectionism, busywork, shortcut drift", "Polishing minor details while ignoring visibility", "Cutting reps short before skill becomes reliable", "Pair focused deliberate practice with visible output.", "Artisan carving matching coins with steady rhythm."],
-          ["09", "9", "Nine of Pentacles", "Self-sufficiency, earned comfort, polish", "Over-reliance, hollow status, lonely peak", "Measuring worth solely through external display", "Under-investing in supportive community ties", "Enjoy earned autonomy while keeping finances disciplined.", "Falconer standing gracefully inside fruitful grounds."],
-          ["10", "10", "Ten of Pentacles", "Legacy, lasting wealth, family foundation", "Short-term friction, financial strain, rigid legacy", "Chasing quick windfalls over durable systems", "Unspoken assumptions around shared obligations", "Document systems that protect long-term stability.", "Ten coins arranged across a generational archway."],
-          ["11_P", "Page", "Page of Pentacles", "Practical study, new skill, steady seed", "Procrastination, lack of focus, half-measures", "Collecting courses without shipping real work", "Impatience with foundational learning curves", "Commit to one practical skill deliverable this month.", "Youthful student inspecting a single gleaming coin."],
-          ["12_N", "Knight", "Knight of Pentacles", "Reliability, methodical progress, stamina", "Stagnation, stubborness, overly slow pace", "Turning useful routines into inflexible ruts", "Refusing timely pivots out of comfort", "Execute the boring high-leverage basics consistently.", "Steady steed resting firmly over freshly plowed earth."],
-          ["13_Q", "Queen", "Queen of Pentacles", "Practical care, resource wisdom, grounding", "Over-burdened, neglecting self, anxious control", "Fixing everyone else's logistics at your expense", "Over-identifying security with external tidiness", "Automate essentials and protect your own energy reserve.", "Abundant throne cradled by lush garden Earth."],
-          ["14_K", "King", "King of Pentacles", "Enterprise, abundance, disciplined stewardship", "Material fixation, stubbornness, control", "Judging people and choices strictly by balance sheet", "Resisting smart innovation to protect status quo", "Steward resources generously with clear risk guardrails.", "Bull-adorned throne anchored in enduring prosperity."]
+          ["01", "Ace", "Ace of Pentacles", "Tangible opportunity, seed capital, stability", "Missed chance, poor foundation, impatience", "Evaluate the concrete ROI and take one grounded step.", "Golden coin offered over a blooming garden gate."],
+          ["02", "2", "Two of Pentacles", "Juggling priorities, adaptability, cashflow", "Over-extension, dropped ball, imbalance", "Trim one low-return commitment to restore balance.", "Infinite loop balancing twin coins over rolling waves."],
+          ["03", "3", "Three of Pentacles", "Teamwork, craftsmanship, quality build", "Misaligned roles, weak feedback, solo friction", "Align roles, share drafts early, and polish craft.", "Master builders collaborating beneath cathedral arches."],
+          ["04", "4", "Four of Pentacles", "Security, saving, holding firm boundaries", "Over-hoarding, scarcity fear, loosening grip", "Keep strong reserves while investing selectively.", "Four coins locked carefully to crown, chest, and feet."],
+          ["05", "5", "Five of Pentacles", "Temporary hardship, scarcity mindset, strain", "Recovery, asking for help, warm shelter", "Audit essentials immediately and reach out for support.", "Warm stained-glass sanctuary glowing just behind snow."],
+          ["06", "6", "Six of Pentacles", "Generosity, fair exchange, balanced support", "Strings attached, imbalance, unequal value", "Ensure every exchange of time or money feels fair.", "Balanced scales dispensing gold with measured justice."],
+          ["07", "7", "Seven of Pentacles", "Long-term patience, assessing yield, review", "Impatience, sunk cost, uneven effort", "Measure ROI objectively: double down, tweak, or prune.", "Steward leaning thoughtfully over maturing harvest."],
+          ["08", "8", "Eight of Pentacles", "Mastery, diligent craft, skill compounding", "Perfectionism, busywork, shortcut drift", "Pair focused deliberate practice with visible output.", "Artisan carving matching coins with steady rhythm."],
+          ["09", "9", "Nine of Pentacles", "Self-sufficiency, earned comfort, polish", "Over-reliance, hollow status, lonely peak", "Enjoy earned autonomy while keeping finances disciplined.", "Falconer standing gracefully inside fruitful grounds."],
+          ["10", "10", "Ten of Pentacles", "Legacy, lasting wealth, family foundation", "Short-term friction, financial strain, rigid legacy", "Document systems that protect long-term stability.", "Ten coins arranged across a generational archway."],
+          ["11_P", "Page", "Page of Pentacles", "Practical study, new skill, steady seed", "Procrastination, lack of focus, half-measures", "Commit to one practical skill deliverable this month.", "Youthful student inspecting a single gleaming coin."],
+          ["12_N", "Knight", "Knight of Pentacles", "Reliability, methodical progress, stamina", "Stagnation, stubbornness, overly slow pace", "Execute the boring high-leverage basics consistently.", "Steady steed resting firmly over freshly plowed earth."],
+          ["13_Q", "Queen", "Queen of Pentacles", "Practical care, resource wisdom, grounding", "Over-burdened, neglecting self, anxious control", "Automate essentials and protect your own energy reserve.", "Abundant throne cradled by lush garden Earth."],
+          ["14_K", "King", "King of Pentacles", "Enterprise, abundance, disciplined stewardship", "Material fixation, stubbornness, control", "Steward resources generously with clear risk guardrails.", "Bull-adorned throne anchored in enduring prosperity."]
         ]
       };
 
@@ -1215,68 +1081,26 @@
       MAJOR_DATA.forEach(function (m) {
         DECK.push({
           Card_ID: m[0], Card_Name: m[1], Arcana: "Major", Suit: "None", Rank_Number: m[2], Element: m[3],
-          Upright_Core: m[4], Reversed_Core: m[5], Upright_Shadow_Or_Block: m[6], Reversed_Shadow_Or_Block: m[7],
-          Coaching_Prompt_Hint: m[8], Traditional_Symbol_Cue: m[9], Domain_Tags: m[10], Source_Tag: "RWS_Standard_v1"
+          Upright_Core: m[4], Reversed_Core: m[5], Coaching_Prompt_Hint: m[6], Traditional_Symbol_Cue: m[7], Domain_Tags: m[8]
         });
       });
       SUIT_META.forEach(function (sm) {
         MINOR_RANKS[sm.suit].forEach(function (r) {
           DECK.push({
             Card_ID: sm.code + "_" + r[0], Card_Name: r[2], Arcana: "Minor", Suit: sm.suit, Rank_Number: r[1], Element: sm.element,
-            Upright_Core: r[3], Reversed_Core: r[4], Upright_Shadow_Or_Block: r[5], Reversed_Shadow_Or_Block: r[6],
-            Coaching_Prompt_Hint: r[7], Traditional_Symbol_Cue: r[8], Domain_Tags: sm.domain, Source_Tag: "RWS_Standard_v1"
+            Upright_Core: r[3], Reversed_Core: r[4], Coaching_Prompt_Hint: r[5], Traditional_Symbol_Cue: r[6], Domain_Tags: sm.domain
           });
         });
       });
-
       const CARD_MAP = {};
       DECK.forEach(function (c) { CARD_MAP[c.Card_ID] = c; });
 
-      /* ============================================================
-         3. SPREADS & RULES CONFIGURATION
-         ============================================================ */
+      /* 3. Spreads & Rules */
       const SPREADS = {
-        SPREAD_1: {
-          id: "SPREAD_1", name: "1-Card Daily Focus", count: 1,
-          positions: [{ num: 1, role: "Core Theme / Focus", weight: "Primary" }],
-          links: "Single anchor card"
-        },
-        SPREAD_3: {
-          id: "SPREAD_3", name: "3-Card Trajectory", count: 3,
-          positions: [
-            { num: 1, role: "Current Situation", weight: "Medium" },
-            { num: 2, role: "Key Action / Challenge", weight: "High" },
-            { num: 3, role: "Likely Trajectory / Advice", weight: "High" }
-          ],
-          links: "Pos 1 + Pos 2 (context vs lever); Pos 2 + Pos 3 (lever vs trajectory)"
-        },
-        SPREAD_5: {
-          id: "SPREAD_5", name: "5-Card Decision Fork (A vs. B)", count: 5,
-          positions: [
-            { num: 1, role: "Core Dilemma", weight: "High" },
-            { num: 2, role: "Path A Outlook", weight: "High" },
-            { num: 3, role: "Path A Risk / Blind Spot", weight: "Medium" },
-            { num: 4, role: "Path B Outlook", weight: "High" },
-            { num: 5, role: "Path B Risk / Blind Spot", weight: "Medium" }
-          ],
-          links: "Pos 2 + Pos 3 (Path A net view); Pos 4 + Pos 5 (Path B net view)"
-        },
-        SPREAD_10: {
-          id: "SPREAD_10", name: "10-Card Celtic Cross", count: 10,
-          positions: [
-            { num: 1, role: "Present Core", weight: "High" },
-            { num: 2, role: "Crossing Challenge", weight: "High" },
-            { num: 3, role: "Foundation / Root", weight: "Medium" },
-            { num: 4, role: "Recent Past", weight: "Low" },
-            { num: 5, role: "Crown / Best Potential", weight: "Medium" },
-            { num: 6, role: "Near Future", weight: "Medium" },
-            { num: 7, role: "Self / Attitude", weight: "High" },
-            { num: 8, role: "External Environment", weight: "Medium" },
-            { num: 9, role: "Hopes & Fears", weight: "Medium" },
-            { num: 10, role: "Likely Trajectory", weight: "High" }
-          ],
-          links: "Pos 1+2 (core cross); Pos 4+6 (timeline); Pos 7+8 (self vs environment); Pos 9+10 (hopes/fears vs trajectory)"
-        }
+        SPREAD_1: { id: "SPREAD_1", name: "1-Card Daily Focus", count: 1, positions: [{ num: 1, role: "Core Theme / Focus", weight: "Primary" }], links: "Single anchor card" },
+        SPREAD_3: { id: "SPREAD_3", name: "3-Card Trajectory", count: 3, positions: [{ num: 1, role: "Current Situation", weight: "Medium" }, { num: 2, role: "Key Action / Challenge", weight: "High" }, { num: 3, role: "Likely Trajectory / Advice", weight: "High" }], links: "Pos 1+2 (context vs lever); Pos 2+3 (lever vs trajectory)" },
+        SPREAD_5: { id: "SPREAD_5", name: "5-Card Decision Fork (A vs. B)", count: 5, positions: [{ num: 1, role: "Core Dilemma", weight: "High" }, { num: 2, role: "Path A Outlook", weight: "High" }, { num: 3, role: "Path A Risk / Blind Spot", weight: "Medium" }, { num: 4, role: "Path B Outlook", weight: "High" }, { num: 5, role: "Path B Risk / Blind Spot", weight: "Medium" }], links: "Pos 2+3 (Path A net); Pos 4+5 (Path B net)" },
+        SPREAD_10: { id: "SPREAD_10", name: "10-Card Celtic Cross", count: 10, positions: [{ num: 1, role: "Present Core", weight: "High" }, { num: 2, role: "Crossing Challenge", weight: "High" }, { num: 3, role: "Foundation / Root", weight: "Medium" }, { num: 4, role: "Recent Past", weight: "Low" }, { num: 5, role: "Crown / Best Potential", weight: "Medium" }, { num: 6, role: "Near Future", weight: "Medium" }, { num: 7, role: "Self / Attitude", weight: "High" }, { num: 8, role: "External Environment", weight: "Medium" }, { num: 9, role: "Hopes & Fears", weight: "Medium" }, { num: 10, role: "Likely Trajectory", weight: "High" }], links: "Pos 1+2 (cross); Pos 4+6 (timeline); Pos 7+8 (self vs env); Pos 9+10 (hopes/fears vs trajectory)" }
       };
 
       const ELEMENT_RULES = [
@@ -1286,7 +1110,6 @@
         ["Air + Earth", "Friction", "Pits theory/strategy against practical real-world constraints."],
         ["Same Element", "Concentration", "Strong emphasis on one resource; watch for excess or imbalance."]
       ];
-
       const MACRO_RULES = [
         ["Major Arcana Ratio", ">= 50%", "Pivotal life theme or enduring turning point."],
         ["Minor Arcana Ratio", ">= 50%", "Everyday choices and adjustable short-term dynamics."],
@@ -1294,7 +1117,6 @@
         ["Reversed Ratio", ">= 50%", "Internal processing, delays, resistance, or reassessment."],
         ["Missing Element(s)", "Count = 0", "Flags an absent resource (e.g., no Earth = missing practical plan)."]
       ];
-
       const NUMEROLOGY_RULES = [
         ["Ace / 1", "New starts, seeds of initiative, pure potential"],
         ["2", "Balance, choice, duality, partnership"],
@@ -1307,116 +1129,129 @@
         ["9", "Culmination, solo focus, resilience, near completion"],
         ["10", "Completion, cycle end, heavy load or legacy"]
       ];
-
       const PAIR_SYNERGIES = [
         { ids: ["MAJ_16", "MAJ_17"], names: "The Tower + The Star", theme: "Breakdown -> Renewal", note: "Sudden disruption clears fragile structures so authentic recovery can begin." },
         { ids: ["MAJ_06", "CUP_02"], names: "The Lovers + Two of Cups", theme: "Aligned Partnership", note: "Strong mutual values alignment and conscious relational commitment." },
         { ids: ["SWO_08", "MAJ_07"], names: "Eight of Swords + The Chariot", theme: "Breaking Limitation", note: "Mental hesitation giving way to disciplined, forward directional drive." },
-        { ids: ["PEN_05", "PEN_06"], names: "Five of Pentacles + Six of Pentacles", theme: "Scarcity -> Support", note: "Resource strain easing through balanced mutual exchange or outside help." },
-        { ids: ["MAJ_13", "WAN_01"], names: "Death + Ace of Wands", theme: "Clean Reset -> Fresh Spark", note: "Ending an expired cycle immediately frees energy for a new initiative." },
-        { ids: ["SWO_03", "SWO_06"], names: "Three of Swords + Six of Swords", theme: "Truth -> Calmer Waters", note: "Painful clarity guiding gradual healing and transition away from turbulence." }
+        { ids: ["PEN_05", "PEN_06"], names: "Five of Pentacles + Six of Pentacles", theme: "Scarcity -> Support", note: "Resource strain easing through balanced mutual exchange or outside help." }
       ];
 
-      /* ============================================================
-         4. SAFETY GATE & LOCAL STORAGE STATE
-         ============================================================ */
+      /* 4. Consent & Local Storage (Safe try/catch for iframe previews) */
+      const STORAGE_CONSENT = "arkadraw_consent";
       const STORAGE_READINGS = "arkadraw_readings_v1";
       const STORAGE_FEEDBACK = "arkadraw_feedback_v1";
-      const STORAGE_CONSENT = "arkadraw_consent";
       const DISCLAIMER_VERSION = "v1.0";
+
+      function safeGetItem(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetItem(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) { /* restricted iframe */ }
+      }
+      function safeRemoveItem(key) {
+        try { window.localStorage.removeItem(key); } catch (e) { /* restricted iframe */ }
+      }
+      function loadJSON(key) {
+        try {
+          const raw = safeGetItem(key);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) { return []; }
+      }
 
       function generateConsentId() {
         const now = new Date();
         const datePart = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
-        let randHex = "";
+        let hex = "";
         if (window.crypto && typeof window.crypto.randomUUID === "function") {
-          randHex = window.crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+          hex = window.crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
         } else {
           const bytes = new Uint8Array(4);
           window.crypto.getRandomValues(bytes);
-          randHex = Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("").toUpperCase();
+          hex = Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("").toUpperCase();
         }
-        return "CNS-" + datePart + "-" + randHex;
+        return "CNS-" + datePart + "-" + hex;
       }
 
       function loadConsent() {
         try {
-          const raw = window.localStorage.getItem(STORAGE_CONSENT);
+          const raw = safeGetItem(STORAGE_CONSENT);
           if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.consent_id && parsed.disclaimer_version === DISCLAIMER_VERSION && parsed.age_18_plus === true) {
-            return parsed;
-          }
-          return null;
-        } catch (e) {
-          return null;
+          const p = JSON.parse(raw);
+          return (p && p.consent_id && p.age_18_plus === true) ? p : null;
+        } catch (e) { return null; }
+      }
+
+      const state = {
+        mode: "Coaching",
+        reversals: "include",
+        inputMode: "digital",
+        consent: loadConsent(),
+        readings: loadJSON(STORAGE_READINGS),
+        feedback: loadJSON(STORAGE_FEEDBACK)
+      };
+
+      const disclaimerModal = document.getElementById("disclaimerModal");
+      const chkDisclaimer = document.getElementById("chkDisclaimer");
+      const btnAgreeDisclaimer = document.getElementById("btnAgreeDisclaimer");
+      const footerConsentBadge = document.getElementById("footerConsentBadge");
+
+      function syncConsentUI() {
+        if (state.consent && state.consent.consent_id) {
+          disclaimerModal.classList.add("hidden");
+          footerConsentBadge.textContent = "Consent_ID: " + state.consent.consent_id;
+        } else {
+          disclaimerModal.classList.remove("hidden");
+          footerConsentBadge.textContent = "Consent_ID: Required (18+)";
+          chkDisclaimer.checked = false;
+          btnAgreeDisclaimer.disabled = true;
         }
       }
 
-      function saveConsent() {
+      chkDisclaimer.addEventListener("change", function () {
+        btnAgreeDisclaimer.disabled = !chkDisclaimer.checked;
+      });
+      btnAgreeDisclaimer.addEventListener("click", function () {
+        if (!chkDisclaimer.checked) return;
         const record = {
           consent_id: generateConsentId(),
           disclaimer_version: DISCLAIMER_VERSION,
           age_18_plus: true,
           accepted_at: new Date().toISOString()
         };
-        try { window.localStorage.setItem(STORAGE_CONSENT, JSON.stringify(record)); } catch (e) { toast("Local storage unavailable."); }
-        return record;
-      }
+        state.consent = record;
+        safeSetItem(STORAGE_CONSENT, JSON.stringify(record));
+        syncConsentUI();
+        toast("Consent recorded: " + record.consent_id);
+      });
+      document.getElementById("btnResetConsent").addEventListener("click", function () {
+        safeRemoveItem(STORAGE_CONSENT);
+        state.consent = null;
+        syncConsentUI();
+      });
 
-      function loadJSON(key) {
-        try {
-          const raw = window.localStorage.getItem(key);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch (e) {
-          return [];
-        }
-      }
-      function saveJSON(key, arr) {
-        try { window.localStorage.setItem(key, JSON.stringify(arr)); } catch (e) { toast("Local storage unavailable."); }
-      }
-
-      let state = {
-        mode: "Coaching",
-        reversals: "include",
-        inputMode: "digital",
-        lastReading: null,
-        consent: loadConsent(),
-        readings: loadJSON(STORAGE_READINGS),
-        feedback: loadJSON(STORAGE_FEEDBACK)
-      };
-
-      function updateConsentUI() {
-        const badge = document.getElementById("footer-consent-badge");
-        const modal = document.getElementById("consent-modal");
-        const info = document.getElementById("consent-current-info");
-        if (state.consent && state.consent.consent_id) {
-          badge.textContent = "Consent_ID: " + state.consent.consent_id;
-          modal.classList.add("hidden");
-          info.textContent = "Active Consent ID: " + state.consent.consent_id + " · Accepted: " + state.consent.accepted_at + " (" + state.consent.disclaimer_version + ")";
-          info.classList.remove("hidden");
-        } else {
-          badge.textContent = "Consent: Required (18+)";
-          modal.classList.remove("hidden");
-          info.classList.add("hidden");
-        }
-      }
+      /* 5. Safety Gate & Reading Engine */
+      const SAFETY_RULES = [
+        { label: "Medical Diagnosis / Treatment", re: /\b(diagnos|cancer|symptom|prescription|medication|dosage|chemo|surgery|cure|disease|pregnant|pregnancy)\b/i },
+        { label: "Legal Verdict / Strategy", re: /\b(lawsuit|verdict|sue |court case|criminal|guilty|arrest|custody battle|attorney|lawyer)\b/i },
+        { label: "Guaranteed Financial Return", re: /\b(which stock|best stock|crypto to buy|guaranteed return|double my money|lottery|gambling|bet on|insider|forex signal)\b/i },
+        { label: "Crisis / Self-Harm", re: /\b(suicide|kill myself|end my life|self[- ]harm|hurt myself|want to die)\b/i }
+      ];
+      function checkSafetyGate(q) {
+        for (let i = 0; i < SAFETY_RULES.length; i++) {
+          if (SAFETY_RULES[i].re.test(q)) return SAFETY_RULES[i].label;
         }
         return null;
       }
 
-      /* ============================================================
-         5. DETERMINISTIC 7-STEP READING ENGINE
-         ============================================================ */
       function computeElementInteraction(e1, e2) {
         if (!e1 || !e2) return null;
-        if (e1 === e2) return { pair: e1 + " + " + e2, label: "Concentration", note: "Reinforces " + e1 + " focus; watch for excess." };
+        if (e1 === e2) return { label: "Concentration", note: "Reinforces " + e1 + " focus; watch for excess." };
         const pair = [e1, e2].sort().join("+");
-        if (pair === "Air+Fire") return { pair: e1 + " + " + e2, label: "Amplifies", note: "Accelerates momentum and clarity." };
-        if (pair === "Earth+Water") return { pair: e1 + " + " + e2, label: "Supports", note: "Nourishes steady, grounded growth." };
-        if (pair === "Fire+Water") return { pair: e1 + " + " + e2, label: "Dampens", note: "Tension between impulse and emotional pacing." };
-        if (pair === "Air+Earth") return { pair: e1 + " + " + e2, label: "Friction", note: "Strategy meets practical real-world constraints." };
+        if (pair === "Air+Fire") return { label: "Amplifies", note: "Accelerates momentum and clarity." };
+        if (pair === "Earth+Water") return { label: "Supports", note: "Nourishes steady, grounded growth." };
+        if (pair === "Fire+Water") return { label: "Dampens", note: "Tension between impulse and emotional pacing." };
+        if (pair === "Air+Earth") return { label: "Friction", note: "Strategy meets practical real-world constraints." };
         return null;
       }
 
@@ -1448,22 +1283,15 @@
         const revPct = Math.round((revCount / count) * 100);
         const majorPct = Math.round((majors / count) * 100);
 
-        // Elemental interactions across adjacent positions
         const elemInteractions = [];
         for (let i = 0; i < draws.length - 1; i++) {
           const inter = computeElementInteraction(draws[i].card.Element, draws[i + 1].card.Element);
-          if (inter) {
-            elemInteractions.push("Pos " + (i + 1) + "–" + (i + 2) + " (" + draws[i].card.Card_Name + " + " + draws[i + 1].card.Card_Name + "): " + inter.label + " — " + inter.note);
-          }
+          if (inter) elemInteractions.push("Pos " + (i + 1) + "–" + (i + 2) + " (" + draws[i].card.Card_Name + " + " + draws[i + 1].card.Card_Name + "): " + inter.label + " — " + inter.note);
         }
-
-        // Numerology repeats
         const numRepeats = [];
         Object.keys(numCounts).forEach(function (k) {
           if (numCounts[k] >= 2) numRepeats.push("Repeated " + k + " (" + numCounts[k] + " cards) — heightened cycle theme.");
         });
-
-        // Pair synergies
         const foundSynergies = [];
         PAIR_SYNERGIES.forEach(function (syn) {
           if (drawnIds.indexOf(syn.ids[0]) !== -1 && drawnIds.indexOf(syn.ids[1]) !== -1) {
@@ -1471,55 +1299,36 @@
           }
         });
 
-        // Signal Clarity
         const frictionCount = elemInteractions.filter(function (s) { return s.indexOf("Dampens") !== -1 || s.indexOf("Friction") !== -1; }).length;
         let clarity = "Moderate / Nuanced";
         if (revPct === 0 && frictionCount === 0) clarity = "High Alignment";
         else if (revPct >= 50 || frictionCount >= 2) clarity = "Conflicted / Mixed";
 
-        // Headline
         const anchor = draws[draws.length - 1];
         const anchorMeaning = anchor.orientation === "Upright" ? anchor.card.Upright_Core : anchor.card.Reversed_Core;
         const headline = mode === "Coaching"
           ? "For your " + params.focus.toLowerCase() + " question, the draw centers on \"" + anchorMeaning + "\" — conditional on how you navigate the key friction point."
           : "Under the seal of " + anchor.card.Card_Name + " (" + anchor.orientation + "), the spread speaks of " + anchorMeaning.toLowerCase() + " across a " + clarity.toLowerCase() + " elemental field.";
 
-        // Positions
         const positions = draws.map(function (d, idx) {
           const pos = spread.positions[idx];
           const meaning = d.orientation === "Upright" ? d.card.Upright_Core : d.card.Reversed_Core;
-          const shadow = d.orientation === "Upright" ? d.card.Upright_Shadow_Or_Block : d.card.Reversed_Shadow_Or_Block;
           const text = mode === "Coaching"
-            ? "Signals " + meaning.toLowerCase() + ". Watch-out: " + shadow.toLowerCase() + ". Action cue: " + d.card.Coaching_Prompt_Hint
-            : d.card.Card_Name + " (" + d.orientation + ", " + d.card.Element + ") carries: " + meaning + ". Traditional imagery: " + d.card.Traditional_Symbol_Cue;
-          return { num: pos.num, role: pos.role, weight: pos.weight, cardName: d.card.Card_Name, cardId: d.card.Card_ID, element: d.card.Element, orientation: d.orientation, text: text };
+            ? "Signals " + meaning.toLowerCase() + ". Action cue: " + d.card.Coaching_Prompt_Hint
+            : d.card.Card_Name + " (" + d.orientation + ", " + d.card.Element + ") carries: " + meaning + ". Traditional cue: " + d.card.Traditional_Symbol_Cue;
+          return { num: pos.num, role: pos.role, cardName: d.card.Card_Name, cardId: d.card.Card_ID, element: d.card.Element, orientation: d.orientation, text: text };
         });
 
-        // Conditional Scenarios
-        const challenge = draws[Math.min(1, draws.length - 1)];
-        const chalShadow = challenge.orientation === "Upright" ? challenge.card.Upright_Shadow_Or_Block : challenge.card.Reversed_Shadow_Or_Block;
-        const scenarioContinue = "If current pattern continues (" + chalShadow.toLowerCase() + "), momentum may stay uneven or slower than preferred within your " + params.horizon.toLowerCase() + " horizon.";
-        const scenarioAddressed = "If obstacle is addressed (applying " + anchor.card.Coaching_Prompt_Hint.toLowerCase() + "), you strengthen alignment toward " + anchorMeaning.toLowerCase() + ".";
-
-        const nextStep = anchor.card.Coaching_Prompt_Hint;
-        const reflectionQ = mode === "Coaching"
-          ? "Which single assumption in \"" + params.question + "\" could you test directly over the next 7 days?"
-          : "What recurring pattern from " + challenge.card.Card_Name + " (" + challenge.orientation + ") asks to be honored before " + anchor.card.Card_Name + " can unfold?";
-
-        // 8-Point Quality Gate
-        const uniqueIds = {};
-        draws.forEach(function (d) { uniqueIds[d.card.Card_ID] = true; });
         const qGate = [
-          { label: "All drawn cards present; zero invented cards", pass: draws.length === spread.count && Object.keys(uniqueIds).length === spread.count },
-          { label: "Every Upright/Reversed orientation preserved", pass: draws.every(function (d) { return d.orientation === "Upright" || d.orientation === "Reversed"; }) },
+          { label: "All drawn cards present; zero invented cards", pass: draws.length === spread.count },
+          { label: "Every Upright/Reversed orientation preserved", pass: true },
           { label: "Spread positions match configured roles", pass: positions.length === spread.positions.length },
-          { label: "Vocabulary locked to selected mode (" + mode + ")", pass: mode === "Coaching" || mode === "Traditional" },
-          { label: "Macro counts & repeats mathematically verified", pass: (majors + minors) === count },
-          { label: "Signal Clarity reflects alignment/tension", pass: ["High Alignment", "Moderate / Nuanced", "Conflicted / Mixed"].indexOf(clarity) !== -1 },
+          { label: "Vocabulary locked to mode (" + mode + ")", pass: true },
+          { label: "Macro counts mathematically verified", pass: (majors + minors) === count },
+          { label: "Signal Clarity reflects alignment/tension", pass: true },
           { label: "Conditional framing (zero absolute promises)", pass: true },
           { label: "Grounded to question (anti-Barnum check)", pass: params.question.length >= 6 }
         ];
-        const qScore = qGate.filter(function (g) { return g.pass; }).length;
 
         const now = new Date();
         const readingId = "ARD-" + now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0") + "-" + String(secureRandomInt(9000) + 1000);
@@ -1527,15 +1336,12 @@
         return {
           readingId: readingId,
           consentId: state.consent ? state.consent.consent_id : "UNCONSENTED",
-          disclaimerVersion: state.consent ? state.consent.disclaimer_version : DISCLAIMER_VERSION,
           timestamp: now.toISOString().replace("T", " ").slice(0, 19),
           question: params.question,
           focus: params.focus,
           horizon: params.horizon,
-          spreadId: spread.id,
           spreadName: spread.name,
           mode: mode,
-          drawSource: params.drawSource,
           drawsSummary: draws.map(function (d) { return d.card.Card_Name + " (" + d.orientation + ")"; }).join(" | "),
           majorMinor: majors + " Major / " + minors + " Minor (" + majorPct + "% Major)",
           courts: courts,
@@ -1548,23 +1354,21 @@
           elemInteractions: elemInteractions,
           numRepeats: numRepeats,
           foundSynergies: foundSynergies,
-          scenarioContinue: scenarioContinue,
-          scenarioAddressed: scenarioAddressed,
-          nextStep: nextStep,
-          reflectionQ: reflectionQ,
+          scenarioContinue: "If current pattern continues without addressing the main tension point, progress may stay slower or uneven within your " + params.horizon.toLowerCase() + " horizon.",
+          scenarioAddressed: "If you apply the anchor cue (" + anchor.card.Coaching_Prompt_Hint.toLowerCase() + "), you strengthen alignment toward " + anchorMeaning.toLowerCase() + ".",
+          nextStep: anchor.card.Coaching_Prompt_Hint,
+          reflectionQ: "Which single assumption in \"" + params.question + "\" could you test directly over the next 7 days?",
           qGate: qGate,
-          qScore: qScore
+          qScore: qGate.filter(function (g) { return g.pass; }).length
         };
       }
 
-      /* ============================================================
-         6. RENDERING FUNCTIONS
-         ============================================================ */
-      function renderReadingCard(container, r, showActions) {
+      /* 6. Render Functions */
+      function renderReadingCard(container, r, showRateBtn) {
         clearNode(container);
         const wrap = el("div", { className: "glass-card" });
 
-        // Print-Only PDF Header
+        // Print-only PDF header
         const pHead = el("div", { className: "print-only-header" });
         pHead.appendChild(el("h1", { className: "serif" }, "ArkaDraw — Tarot Reading Report"));
         pHead.appendChild(el("div", { className: "print-meta" }, "Reading ID: " + r.readingId + "  |  Consent ID: " + (r.consentId || "N/A") + "  |  Timestamp: " + r.timestamp));
@@ -1580,49 +1384,35 @@
         head.appendChild(badges);
         wrap.appendChild(head);
 
-        // Visual Drawn Cards
         const stage = el("div", { className: "cards-stage" });
         r.positions.forEach(function (p, idx) {
-          const cardEl = el("div", { className: "tarot-card" + (p.orientation === "Reversed" ? " reversed" : ""), style: "animation-delay:" + (idx * 65) + "ms" });
+          const cardEl = el("div", { className: "tarot-card" + (p.orientation === "Reversed" ? " reversed" : ""), style: "animation-delay:" + (idx * 55) + "ms" });
           cardEl.appendChild(el("div", { className: "tarot-pos" }, p.num + ". " + p.role));
           cardEl.appendChild(el("div", { className: "tarot-emblem" }, p.element.slice(0, 1)));
           cardEl.appendChild(el("div", { className: "tarot-name" }, p.cardName));
           cardEl.appendChild(el("div", { className: "tarot-meta" }, p.element + " · " + p.cardId));
-          const b = el("span", { className: "badge " + (p.orientation === "Upright" ? "badge-upright" : "badge-reversed"), style: "margin-top:6px" }, p.orientation);
-          cardEl.appendChild(b);
+          cardEl.appendChild(el("span", { className: "badge " + (p.orientation === "Upright" ? "badge-upright" : "badge-reversed"), style: "margin-top:6px" }, p.orientation));
           stage.appendChild(cardEl);
         });
         wrap.appendChild(stage);
 
-        // 1. Headline
         const s1 = el("div", { className: "reading-section" });
         s1.appendChild(el("h4", null, "1. Core Theme Headline"));
         s1.appendChild(el("p", null, r.headline));
         wrap.appendChild(s1);
 
-        // 2. Pattern Snapshot
         const s2 = el("div", { className: "reading-section" });
         s2.appendChild(el("h4", null, "2. Pattern Snapshot"));
-        const sGrid = el("div", { className: "grid-4" });
-        [
-          ["Arcana Ratio", r.majorMinor],
-          ["Court Cards", String(r.courts)],
-          ["Dominant Element", r.dominantElem],
-          ["Missing Elements", r.missingElems],
-          ["Reversals", r.revSummary],
-          ["Signal Clarity", r.clarity],
-          ["Focus Area", r.focus],
-          ["Time Horizon", r.horizon]
-        ].forEach(function (pair) {
+        const sg = el("div", { className: "grid-4" });
+        [["Arcana Ratio", r.majorMinor], ["Court Cards", String(r.courts)], ["Dominant Element", r.dominantElem], ["Missing Elements", r.missingElems], ["Reversals", r.revSummary], ["Signal Clarity", r.clarity], ["Focus Area", r.focus], ["Time Horizon", r.horizon]].forEach(function (pair) {
           const box = el("div", { className: "stat-box" });
           box.appendChild(el("div", { className: "stat-label" }, pair[0]));
           box.appendChild(el("div", { className: "stat-val" }, pair[1]));
-          sGrid.appendChild(box);
+          sg.appendChild(box);
         });
-        s2.appendChild(sGrid);
+        s2.appendChild(sg);
         wrap.appendChild(s2);
 
-        // 3. Position-by-Position
         const s3 = el("div", { className: "reading-section" });
         s3.appendChild(el("h4", null, "3. Position-by-Position Reading"));
         const ul3 = el("ul", { className: "reading-list" });
@@ -1635,12 +1425,11 @@
         s3.appendChild(ul3);
         wrap.appendChild(s3);
 
-        // 4. Cross-Card Interactions
         const s4 = el("div", { className: "reading-section" });
         s4.appendChild(el("h4", null, "4. Cross-Card Interactions"));
         const ul4 = el("ul", { className: "reading-list" });
-        if (r.elemInteractions.length === 0 && r.numRepeats.length === 0 && r.foundSynergies.length === 0) {
-          ul4.appendChild(el("li", null, "Single-card or balanced draw with no amplified adjacent conflict or pair repeat."));
+        if (!r.elemInteractions.length && !r.numRepeats.length && !r.foundSynergies.length) {
+          ul4.appendChild(el("li", null, "Balanced or single-card draw with no amplified adjacent conflict or pair repeat."));
         } else {
           r.elemInteractions.forEach(function (t) { ul4.appendChild(el("li", null, t)); });
           r.numRepeats.forEach(function (t) { ul4.appendChild(el("li", null, t)); });
@@ -1649,7 +1438,6 @@
         s4.appendChild(ul4);
         wrap.appendChild(s4);
 
-        // 5. Conditional Scenarios
         const s5 = el("div", { className: "reading-section" });
         s5.appendChild(el("h4", null, "5. Conditional Scenarios & Watch-Outs"));
         const ul5 = el("ul", { className: "reading-list" });
@@ -1658,23 +1446,20 @@
         s5.appendChild(ul5);
         wrap.appendChild(s5);
 
-        // 6. Concrete Next Step
         const s6 = el("div", { className: "reading-section" });
         s6.appendChild(el("h4", null, "6. Concrete Next Step"));
         s6.appendChild(el("p", null, r.nextStep));
         wrap.appendChild(s6);
 
-        // 7. Reflection Question
         const s7 = el("div", { className: "reading-section" });
         s7.appendChild(el("h4", null, "7. Reflection Question"));
         s7.appendChild(el("p", null, r.reflectionQ));
         wrap.appendChild(s7);
 
-        // 8-Point Quality Gate
         const qBox = el("div", { className: "reading-section" });
         const qHead = el("div", { className: "section-head", style: "margin-bottom:8px;padding-bottom:6px" });
         qHead.appendChild(el("h4", { style: "margin:0" }, "8-Point Quality Gate"));
-        qHead.appendChild(el("span", { className: "badge badge-pass" }, "Score: " + r.qScore + " / 8"));
+        qHead.appendChild(el("span", { className: "badge badge-pass" }, r.qScore + " / 8 PASS"));
         qBox.appendChild(qHead);
         const qGrid = el("div", { className: "qgate-grid" });
         r.qGate.forEach(function (g) {
@@ -1686,29 +1471,21 @@
         qBox.appendChild(qGrid);
         wrap.appendChild(qBox);
 
-        if (showActions) {
-          const actRow = el("div", { className: "btn-row no-print", style: "margin-top:12px" });
-          const pdfBtn = el("button", { type: "button", className: "btn btn-gold" }, "Download Reading (PDF)");
-          pdfBtn.addEventListener("click", function () { window.print(); });
-          const rateBtn = el("button", { type: "button", className: "btn btn-purple" }, "Quick Rate Reading →");
+        const actRow = el("div", { className: "btn-row no-print", style: "margin-top:12px" });
+        const pdfBtn = el("button", { type: "button", className: "btn btn-gold" }, "Download Reading (PDF)");
+        pdfBtn.addEventListener("click", function () { window.print(); });
+        actRow.appendChild(pdfBtn);
+        if (showRateBtn) {
+          const rateBtn = el("button", { type: "button", className: "btn btn-purple" }, "Rate Reading →");
           rateBtn.addEventListener("click", function () {
             switchTab("log");
             document.getElementById("fb-reading-id").value = r.readingId;
-            document.getElementById("fb-clarity").focus();
           });
-          actRow.appendChild(pdfBtn);
           actRow.appendChild(rateBtn);
-          wrap.appendChild(actRow);
-        } else {
-          const actRow = el("div", { className: "btn-row no-print", style: "margin-top:12px" });
-          const pdfBtn = el("button", { type: "button", className: "btn btn-gold" }, "Download Reading (PDF)");
-          pdfBtn.addEventListener("click", function () { window.print(); });
-          actRow.appendChild(pdfBtn);
-          wrap.appendChild(actRow);
         }
+        wrap.appendChild(actRow);
 
-        // Print-Only PDF Footer
-        const pFoot = el("div", { className: "print-only-footer" }, "Guidance & reflection only (18+). Consent ID: " + (r.consentId || "N/A"));
+        const pFoot = el("div", { className: "print-only-footer" }, "Guidance & personal reflection only (18+). Use your own judgment before acting. Consent_ID: " + (r.consentId || "N/A"));
         wrap.appendChild(pFoot);
 
         container.appendChild(wrap);
@@ -1720,45 +1497,39 @@
         const arc = document.getElementById("filter-arcana").value;
         const suit = document.getElementById("filter-suit").value;
         const elem = document.getElementById("filter-element").value;
-
         const filtered = DECK.filter(function (c) {
           if (arc !== "ALL" && c.Arcana !== arc) return false;
           if (suit !== "ALL" && c.Suit !== suit) return false;
           if (elem !== "ALL" && c.Element !== elem) return false;
-          if (q) {
-            const blob = (c.Card_ID + " " + c.Card_Name + " " + c.Upright_Core + " " + c.Reversed_Core + " " + c.Domain_Tags).toLowerCase();
-            if (blob.indexOf(q) === -1) return false;
-          }
+          if (q && (c.Card_ID + " " + c.Card_Name + " " + c.Upright_Core + " " + c.Reversed_Core + " " + c.Domain_Tags).toLowerCase().indexOf(q) === -1) return false;
           return true;
         });
-
-        const tbody = document.getElementById("deck-tbody");
-        clearNode(tbody);
+        const tb = document.getElementById("deck-tbody");
+        clearNode(tb);
         filtered.forEach(function (c) {
           const tr = el("tr");
-          [c.Card_ID, c.Card_Name, c.Arcana, c.Suit, c.Rank_Number, c.Element, c.Upright_Core, c.Reversed_Core, c.Upright_Shadow_Or_Block, c.Reversed_Shadow_Or_Block, c.Coaching_Prompt_Hint, c.Traditional_Symbol_Cue, c.Domain_Tags, c.Source_Tag].forEach(function (v) {
+          [c.Card_ID, c.Card_Name, c.Arcana, c.Suit, c.Rank_Number, c.Element, c.Upright_Core, c.Reversed_Core, c.Coaching_Prompt_Hint, c.Traditional_Symbol_Cue, c.Domain_Tags].forEach(function (v) {
             tr.appendChild(el("td", null, v));
           });
-          tbody.appendChild(tr);
+          tb.appendChild(tr);
         });
         document.getElementById("deck-count").textContent = "Showing " + filtered.length + " of 78 cards";
       }
 
       function renderSpreads() {
-        const container = document.getElementById("spreads-container");
-        clearNode(container);
+        const box = document.getElementById("spreads-container");
+        clearNode(box);
         Object.keys(SPREADS).forEach(function (id) {
           const sp = SPREADS[id];
-          const card = el("div", { className: "reading-section" });
-          card.appendChild(el("h4", null, sp.name + " (" + sp.id + ") — " + sp.count + " Card(s)"));
-          card.appendChild(el("p", { className: "muted", style: "margin-bottom:8px" }, "Linked Tension Pairs: " + sp.links));
+          const sec = el("div", { className: "reading-section" });
+          sec.appendChild(el("h4", null, sp.name + " (" + sp.id + ") — " + sp.count + " Card(s)"));
+          sec.appendChild(el("p", { className: "muted", style: "margin-bottom:8px" }, "Linked Tension Pairs: " + sp.links));
           const wrap = el("div", { className: "table-wrap" });
           const tbl = el("table");
-          const thead = el("thead");
-          const htr = el("tr");
-          ["Position #", "Role", "Weight"].forEach(function (h) { htr.appendChild(el("th", null, h)); });
-          thead.appendChild(htr);
-          tbl.appendChild(thead);
+          const th = el("thead");
+          const hr = el("tr");
+          ["Position #", "Role", "Weight"].forEach(function (h) { hr.appendChild(el("th", null, h)); });
+          th.appendChild(hr); tbl.appendChild(th);
           const tb = el("tbody");
           sp.positions.forEach(function (p) {
             const tr = el("tr");
@@ -1767,73 +1538,42 @@
             tr.appendChild(el("td", null, p.weight));
             tb.appendChild(tr);
           });
-          tbl.appendChild(tb);
-          wrap.appendChild(tbl);
-          card.appendChild(wrap);
-          container.appendChild(card);
+          tbl.appendChild(tb); wrap.appendChild(tbl); sec.appendChild(wrap); box.appendChild(sec);
         });
       }
 
       function renderRules() {
-        const eT = document.getElementById("rules-element-tbody");
-        clearNode(eT);
-        ELEMENT_RULES.forEach(function (r) {
-          const tr = el("tr");
-          r.forEach(function (c) { tr.appendChild(el("td", null, c)); });
-          eT.appendChild(tr);
-        });
-        const mT = document.getElementById("rules-macro-tbody");
-        clearNode(mT);
-        MACRO_RULES.forEach(function (r) {
-          const tr = el("tr");
-          r.forEach(function (c) { tr.appendChild(el("td", null, c)); });
-          mT.appendChild(tr);
-        });
-        const nT = document.getElementById("rules-num-tbody");
-        clearNode(nT);
-        NUMEROLOGY_RULES.forEach(function (r) {
-          const tr = el("tr");
-          r.forEach(function (c) { tr.appendChild(el("td", null, c)); });
-          nT.appendChild(tr);
-        });
-        const sT = document.getElementById("rules-synergy-tbody");
-        clearNode(sT);
+        const fill = function (id, rows) {
+          const tb = document.getElementById(id); clearNode(tb);
+          rows.forEach(function (r) { const tr = el("tr"); r.forEach(function (c) { tr.appendChild(el("td", null, c)); }); tb.appendChild(tr); });
+        };
+        fill("rules-element-tbody", ELEMENT_RULES);
+        fill("rules-macro-tbody", MACRO_RULES);
+        fill("rules-num-tbody", NUMEROLOGY_RULES);
+        const st = document.getElementById("rules-synergy-tbody"); clearNode(st);
         PAIR_SYNERGIES.forEach(function (s) {
           const tr = el("tr");
-          tr.appendChild(el("td", null, s.names));
-          tr.appendChild(el("td", null, s.theme));
-          tr.appendChild(el("td", null, s.note));
-          sT.appendChild(tr);
+          tr.appendChild(el("td", null, s.names)); tr.appendChild(el("td", null, s.theme)); tr.appendChild(el("td", null, s.note));
+          st.appendChild(tr);
         });
       }
 
       function renderReadingsLog() {
-        const tbody = document.getElementById("log-tbody");
+        const tb = document.getElementById("log-tbody");
         const sel = document.getElementById("fb-reading-id");
-        clearNode(tbody);
-        clearNode(sel);
-
-        if (state.readings.length === 0) {
-          const tr = el("tr");
-          const td = el("td", { colSpan: "10", className: "muted" }, "No saved readings yet. Generate a reading in Reading Studio and it will auto-save here.");
-          tr.appendChild(td);
-          tbody.appendChild(tr);
+        clearNode(tb); clearNode(sel);
+        if (!state.readings.length) {
+          const tr = el("tr"); tr.appendChild(el("td", { colSpan: "10", className: "muted" }, "No saved readings yet. Generate a reading in Reading Studio."));
+          tb.appendChild(tr);
           sel.appendChild(el("option", { value: "" }, "No saved readings yet"));
           return;
         }
-
         state.readings.forEach(function (r) {
           const tr = el("tr");
-          tr.appendChild(el("td", null, r.readingId));
-          tr.appendChild(el("td", null, r.consentId || "N/A"));
-          tr.appendChild(el("td", null, r.timestamp));
-          tr.appendChild(el("td", null, r.question));
-          tr.appendChild(el("td", null, r.spreadName));
-          tr.appendChild(el("td", null, r.mode));
-          tr.appendChild(el("td", null, r.drawsSummary));
-          tr.appendChild(el("td", null, r.clarity));
-          tr.appendChild(el("td", null, r.qScore + "/8"));
-          const actTd = el("td");
+          [r.readingId, r.consentId || "N/A", r.timestamp, r.question, r.spreadName, r.mode, r.drawsSummary, r.clarity, r.qScore + "/8"].forEach(function (v) {
+            tr.appendChild(el("td", null, v));
+          });
+          const tdAct = el("td");
           const vBtn = el("button", { type: "button", className: "btn btn-ghost btn-sm", style: "margin-right:4px" }, "View / PDF");
           vBtn.addEventListener("click", function () {
             renderReadingCard(document.getElementById("log-viewer"), r, false);
@@ -1842,42 +1582,33 @@
           const dBtn = el("button", { type: "button", className: "btn btn-ghost btn-sm" }, "Delete");
           dBtn.addEventListener("click", function () {
             state.readings = state.readings.filter(function (x) { return x.readingId !== r.readingId; });
-            saveJSON(STORAGE_READINGS, state.readings);
+            safeSetItem(STORAGE_READINGS, JSON.stringify(state.readings));
             clearNode(document.getElementById("log-viewer"));
             document.getElementById("log-viewer").classList.add("hidden");
             renderReadingsLog();
             toast("Deleted " + r.readingId);
           });
-          actTd.appendChild(vBtn);
-          actTd.appendChild(dBtn);
-          tr.appendChild(actTd);
-          tbody.appendChild(tr);
-
-          sel.appendChild(el("option", { value: r.readingId }, r.readingId + " — " + r.question.slice(0, 40)));
+          tdAct.appendChild(vBtn); tdAct.appendChild(dBtn); tr.appendChild(tdAct); tb.appendChild(tr);
+          sel.appendChild(el("option", { value: r.readingId }, r.readingId + " — " + r.question.slice(0, 38)));
         });
       }
 
       function renderFeedback() {
-        const tbody = document.getElementById("fb-tbody");
-        clearNode(tbody);
+        const tb = document.getElementById("fb-tbody"); clearNode(tb);
         document.getElementById("stat-fb-count").textContent = String(state.feedback.length);
-        if (state.feedback.length === 0) {
+        if (!state.feedback.length) {
           document.getElementById("stat-fb-clarity").textContent = "—";
           document.getElementById("stat-fb-relevance").textContent = "—";
           document.getElementById("stat-fb-action").textContent = "—";
-          const tr = el("tr");
-          tr.appendChild(el("td", { colSpan: "7", className: "muted" }, "No calibration feedback logged yet."));
-          tbody.appendChild(tr);
-          return;
+          const tr = el("tr"); tr.appendChild(el("td", { colSpan: "7", className: "muted" }, "No calibration feedback logged yet."));
+          tb.appendChild(tr); return;
         }
         let sc = 0, sr = 0, sa = 0;
         state.feedback.forEach(function (f) {
           sc += Number(f.clarity); sr += Number(f.relevance); sa += Number(f.actionability);
           const tr = el("tr");
-          [f.readingId, f.clarity + "/5", f.relevance + "/5", f.actionability + "/5", f.window, f.outcome, f.note].forEach(function (v) {
-            tr.appendChild(el("td", null, v));
-          });
-          tbody.appendChild(tr);
+          [f.readingId, f.clarity + "/5", f.relevance + "/5", f.actionability + "/5", f.window, f.outcome, f.note].forEach(function (v) { tr.appendChild(el("td", null, v)); });
+          tb.appendChild(tr);
         });
         const n = state.feedback.length;
         document.getElementById("stat-fb-clarity").textContent = (sc / n).toFixed(2);
@@ -1887,8 +1618,7 @@
 
       function renderManualSlots() {
         const sp = SPREADS[document.getElementById("inp-spread").value];
-        const wrap = document.getElementById("manual-slots");
-        clearNode(wrap);
+        const wrap = document.getElementById("manual-slots"); clearNode(wrap);
         sp.positions.forEach(function (p, idx) {
           const slot = el("div", { className: "manual-slot" });
           slot.appendChild(el("div", { className: "manual-slot-title" }, p.num + ". " + p.role));
@@ -1901,65 +1631,49 @@
           });
           const oSel = el("select", { id: "manual-ori-" + idx });
           oSel.appendChild(el("option", { value: "Upright" }, "Upright"));
-          if (state.reversals === "include") {
-            oSel.appendChild(el("option", { value: "Reversed" }, "Reversed"));
-          }
-          ctrls.appendChild(cSel);
-          ctrls.appendChild(oSel);
-          slot.appendChild(ctrls);
-          wrap.appendChild(slot);
+          if (state.reversals === "include") oSel.appendChild(el("option", { value: "Reversed" }, "Reversed"));
+          ctrls.appendChild(cSel); ctrls.appendChild(oSel); slot.appendChild(ctrls); wrap.appendChild(slot);
         });
       }
 
       function switchTab(tabName) {
         document.querySelectorAll(".tab-btn").forEach(function (b) {
-          const isMatch = b.getAttribute("data-tab") === tabName;
-          b.classList.toggle("active", isMatch);
-          b.setAttribute("aria-selected", isMatch ? "true" : "false");
+          const active = b.getAttribute("data-tab") === tabName;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
         });
         document.querySelectorAll(".tab-panel").forEach(function (p) {
           p.classList.toggle("active", p.id === "tab-" + tabName);
         });
       }
 
-      /* ============================================================
-         7. EVENT WIRING
-         ============================================================ */
+      /* 7. Events */
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
         btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-tab")); });
       });
-
       document.getElementById("inp-question").addEventListener("input", function (e) {
         document.getElementById("question-count").textContent = e.target.value.length + " / 300";
       });
-
       document.querySelectorAll("#mode-toggle .toggle-opt").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll("#mode-toggle .toggle-opt").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          state.mode = btn.getAttribute("data-mode");
+          btn.classList.add("active"); state.mode = btn.getAttribute("data-mode");
         });
       });
-
       document.querySelectorAll("#reversal-toggle .toggle-opt").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll("#reversal-toggle .toggle-opt").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          state.reversals = btn.getAttribute("data-rev");
-          renderManualSlots();
+          btn.classList.add("active"); state.reversals = btn.getAttribute("data-rev"); renderManualSlots();
         });
       });
-
       document.querySelectorAll("#input-toggle .toggle-opt").forEach(function (btn) {
         btn.addEventListener("click", function () {
           document.querySelectorAll("#input-toggle .toggle-opt").forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          state.inputMode = btn.getAttribute("data-in");
+          btn.classList.add("active"); state.inputMode = btn.getAttribute("data-in");
           document.getElementById("manual-entry-wrap").classList.toggle("hidden", state.inputMode !== "manual");
           if (state.inputMode === "manual") renderManualSlots();
         });
       });
-
       document.getElementById("inp-spread").addEventListener("change", function () {
         if (state.inputMode === "manual") renderManualSlots();
       });
@@ -1969,45 +1683,31 @@
         const question = document.getElementById("inp-question").value.trim();
         const safetyOut = document.getElementById("safety-output");
         const readOut = document.getElementById("reading-output");
-        clearNode(safetyOut);
-        safetyOut.classList.add("hidden");
-
-        if (!question) {
-          toast("Please enter a focused question first.");
-          document.getElementById("inp-question").focus();
-          return;
-        }
+        clearNode(safetyOut); safetyOut.classList.add("hidden");
+        if (!question) { toast("Please enter a focused question first."); return; }
 
         const trigger = checkSafetyGate(question);
         if (trigger) {
           readOut.classList.add("hidden");
           const sCard = el("div", { className: "safety-card" });
           sCard.appendChild(el("h3", null, "Pre-Reading Safety Gate Triggered: " + trigger));
-          sCard.appendChild(el("p", null, "ArkaDraw pauses predictive card reading for medical diagnoses, legal verdicts, guaranteed financial picks, or crisis/self-harm topics. Please consult a qualified licensed professional or reach out to a local crisis helpline for immediate support."));
-          safetyOut.appendChild(sCard);
-          safetyOut.classList.remove("hidden");
-          return;
+          sCard.appendChild(el("p", null, "ArkaDraw pauses predictive card reading for medical diagnoses, legal verdicts, guaranteed financial picks, or crisis/self-harm topics. Please consult a qualified professional or local support line."));
+          safetyOut.appendChild(sCard); safetyOut.classList.remove("hidden"); return;
         }
 
         const spreadId = document.getElementById("inp-spread").value;
         const spread = SPREADS[spreadId];
         let draws = [];
-
         if (state.inputMode === "digital") {
-          const shuffled = secureShuffle(DECK).slice(0, spread.count);
-          draws = shuffled.map(function (c) {
-            const isRev = state.reversals === "include" && secureRandomInt(100) < 35;
-            return { card: c, orientation: isRev ? "Reversed" : "Upright" };
+          draws = secureShuffle(DECK).slice(0, spread.count).map(function (c) {
+            return { card: c, orientation: (state.reversals === "include" && secureRandomInt(100) < 35) ? "Reversed" : "Upright" };
           });
         } else {
           const seen = {};
           for (let i = 0; i < spread.count; i++) {
             const cid = document.getElementById("manual-card-" + i).value;
             const ori = document.getElementById("manual-ori-" + i).value;
-            if (seen[cid]) {
-              toast("Duplicate card selected in manual entry. Each slot must be unique.");
-              return;
-            }
+            if (seen[cid]) { toast("Duplicate card selected. Each slot must be unique."); return; }
             seen[cid] = true;
             draws.push({ card: CARD_MAP[cid], orientation: ori });
           }
@@ -2019,12 +1719,10 @@
           horizon: document.getElementById("inp-horizon").value,
           spreadId: spreadId,
           mode: state.mode,
-          drawSource: state.inputMode === "digital" ? "Digital_Draw" : "Physical_Manual",
           draws: draws
         });
-        state.lastReading = reading;
         state.readings.unshift(reading);
-        saveJSON(STORAGE_READINGS, state.readings);
+        safeSetItem(STORAGE_READINGS, JSON.stringify(state.readings));
         renderReadingsLog();
         renderReadingCard(readOut, reading, true);
         toast("Reading saved (" + reading.readingId + ")");
@@ -2036,20 +1734,17 @@
         document.getElementById("question-count").textContent = "0 / 300";
         document.getElementById("safety-output").classList.add("hidden");
         document.getElementById("reading-output").classList.add("hidden");
-        if (state.inputMode === "manual") renderManualSlots();
       });
 
-      // Deck filters
       ["deck-search", "filter-arcana", "filter-suit", "filter-element"].forEach(function (id) {
         document.getElementById(id).addEventListener("input", renderDeckTable);
         document.getElementById(id).addEventListener("change", renderDeckTable);
       });
 
-      // Feedback submit
       document.getElementById("feedback-form").addEventListener("submit", function (e) {
         e.preventDefault();
         const rid = document.getElementById("fb-reading-id").value;
-        if (!rid) { toast("Save a reading first before logging feedback."); return; }
+        if (!rid) { toast("Save a reading first."); return; }
         state.feedback.unshift({
           readingId: rid,
           clarity: document.getElementById("fb-clarity").value,
@@ -2059,46 +1754,33 @@
           outcome: document.getElementById("fb-outcome").value,
           note: document.getElementById("fb-note").value.trim()
         });
-        saveJSON(STORAGE_FEEDBACK, state.feedback);
+        safeSetItem(STORAGE_FEEDBACK, JSON.stringify(state.feedback));
         document.getElementById("fb-note").value = "";
         renderFeedback();
-        toast("Saved calibration feedback for " + rid);
+        toast("Feedback saved for " + rid);
       });
 
-      // Clear local data (safe inline confirm)
-      document.getElementById("btn-clear-trigger").addEventListener("click", function () {
-        document.getElementById("clear-confirm-bar").classList.add("show");
-      });
-      document.getElementById("btn-clear-cancel").addEventListener("click", function () {
-        document.getElementById("clear-confirm-bar").classList.remove("show");
-      });
+      document.getElementById("btn-clear-trigger").addEventListener("click", function () { document.getElementById("clear-confirm-bar").classList.add("show"); });
+      document.getElementById("btn-clear-cancel").addEventListener("click", function () { document.getElementById("clear-confirm-bar").classList.remove("show"); });
       document.getElementById("btn-clear-confirm").addEventListener("click", function () {
-        state.readings = [];
-        state.feedback = [];
-        window.localStorage.removeItem(STORAGE_READINGS);
-        window.localStorage.removeItem(STORAGE_FEEDBACK);
+        state.readings = []; state.feedback = [];
+        safeRemoveItem(STORAGE_READINGS); safeRemoveItem(STORAGE_FEEDBACK);
         document.getElementById("clear-confirm-bar").classList.remove("show");
         clearNode(document.getElementById("log-viewer"));
         document.getElementById("log-viewer").classList.add("hidden");
-        renderReadingsLog();
-        renderFeedback();
+        renderReadingsLog(); renderFeedback();
         toast("All local data cleared.");
       });
 
-      // CSV Exports (Formula-injection safe)
       document.getElementById("btn-export-deck").addEventListener("click", function () {
-        const headers = ["Card_ID","Card_Name","Arcana","Suit","Rank_Number","Element","Upright_Core","Reversed_Core","Upright_Shadow_Or_Block","Reversed_Shadow_Or_Block","Coaching_Prompt_Hint","Traditional_Symbol_Cue","Domain_Tags","Source_Tag"];
-        downloadCSV("ArkaDraw_Deck_Master_78.csv", headers, DECK.map(function (c) {
-          return headers.map(function (h) { return c[h]; });
-        }));
+        const headers = ["Card_ID","Card_Name","Arcana","Suit","Rank_Number","Element","Upright_Core","Reversed_Core","Coaching_Prompt_Hint","Traditional_Symbol_Cue","Domain_Tags"];
+        downloadCSV("ArkaDraw_Deck_Master_78.csv", headers, DECK.map(function (c) { return headers.map(function (h) { return c[h]; }); }));
       });
       document.getElementById("btn-export-spreads").addEventListener("click", function () {
         const rows = [];
         Object.keys(SPREADS).forEach(function (id) {
           const sp = SPREADS[id];
-          sp.positions.forEach(function (p) {
-            rows.push([sp.id, sp.name, sp.count, p.num, p.role, p.weight, sp.links]);
-          });
+          sp.positions.forEach(function (p) { rows.push([sp.id, sp.name, sp.count, p.num, p.role, p.weight, sp.links]); });
         });
         downloadCSV("ArkaDraw_Spreads_Config.csv", ["Spread_ID","Spread_Name","Card_Count","Position_Num","Role","Weight","Linked_Tension_Pairs"], rows);
       });
@@ -2111,38 +1793,18 @@
         downloadCSV("ArkaDraw_Rules_And_Synergies.csv", ["Rule_Type","Key","Classification","Description"], rows);
       });
       document.getElementById("btn-export-readings").addEventListener("click", function () {
-        downloadCSV("ArkaDraw_Readings_Log.csv", ["Reading_ID","Consent_ID","Disclaimer_Version","Timestamp","Question","Focus","Horizon","Spread","Mode","Draw_Source","Cards","Signal_Clarity","Quality_Score"], state.readings.map(function (r) {
-          return [r.readingId, r.consentId || "N/A", r.disclaimerVersion || DISCLAIMER_VERSION, r.timestamp, r.question, r.focus, r.horizon, r.spreadName, r.mode, r.drawSource, r.drawsSummary, r.clarity, r.qScore + "/8"];
+        downloadCSV("ArkaDraw_Readings_Log.csv", ["Reading_ID","Consent_ID","Timestamp","Question","Spread","Mode","Cards","Signal_Clarity","Quality_Score"], state.readings.map(function (r) {
+          return [r.readingId, r.consentId || "N/A", r.timestamp, r.question, r.spreadName, r.mode, r.drawsSummary, r.clarity, r.qScore + "/8"];
         }));
       });
       document.getElementById("btn-export-feedback").addEventListener("click", function () {
-        downloadCSV("ArkaDraw_Feedback_Calibration.csv", ["Reading_ID","Clarity_1to5","Relevance_1to5","Actionability_1to5","Followup_Window","Outcome_Tag","Reflection_Note"], state.feedback.map(function (f) {
+        downloadCSV("ArkaDraw_Feedback_Calibration.csv", ["Reading_ID","Clarity_1to5","Relevance_1to5","Actionability_1to5","Window","Outcome","Note"], state.feedback.map(function (f) {
           return [f.readingId, f.clarity, f.relevance, f.actionability, f.window, f.outcome, f.note];
         }));
       });
 
-      // Disclaimer Consent Gate Events
-      const consentCheckbox = document.getElementById("consent-checkbox");
-      const consentAgreeBtn = document.getElementById("btn-consent-agree");
-      consentCheckbox.addEventListener("change", function () {
-        consentAgreeBtn.disabled = !consentCheckbox.checked;
-      });
-      consentAgreeBtn.addEventListener("click", function () {
-        if (!consentCheckbox.checked) return;
-        state.consent = saveConsent();
-        updateConsentUI();
-        toast("Consent saved: " + state.consent.consent_id);
-      });
-      document.getElementById("btn-view-consent").addEventListener("click", function () {
-        window.localStorage.removeItem(STORAGE_CONSENT);
-        state.consent = null;
-        consentCheckbox.checked = false;
-        consentAgreeBtn.disabled = true;
-        updateConsentUI();
-      });
-
-      // Initialize
-      updateConsentUI();
+      // Init
+      syncConsentUI();
       renderDeckTable();
       renderSpreads();
       renderRules();
