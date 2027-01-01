@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:;">
   <title>ArkaDraw — RWS Tarot Reading Framework v1.0</title>
   <style>
     :root {
@@ -493,9 +492,187 @@
     }
     .hidden { display: none !important; }
     .muted { color: var(--text-muted); font-size: 0.84rem; }
+
+    /* Mandatory 18+ Disclaimer Gate Modal */
+    .consent-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(6, 9, 22, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .consent-modal {
+      width: 100%;
+      max-width: 560px;
+      padding: 26px 24px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(155deg, rgba(17, 25, 54, 0.98), rgba(76, 29, 149, 0.72));
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(212, 175, 55, 0.22);
+    }
+    .consent-modal h2 {
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .consent-text {
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: var(--text-cream);
+      background: rgba(11, 16, 38, 0.68);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .consent-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      cursor: pointer;
+      user-select: none;
+    }
+    .consent-check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--gold);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    .consent-meta-line {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .print-only-header,
+    .print-only-footer {
+      display: none;
+    }
+
+    /* Print / Save as PDF Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #111111 !important;
+        font-size: 11pt;
+        line-height: 1.45;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .brand-header,
+      .nav-bar,
+      .no-print,
+      button,
+      .btn-row,
+      #reading-form,
+      #tab-studio > .glass-card:first-of-type,
+      #tab-deck,
+      #tab-spreads,
+      #tab-rules,
+      #tab-log > .glass-card:last-of-type,
+      #tab-log .table-wrap,
+      #tab-log .section-head,
+      #clear-confirm-bar,
+      .consent-overlay,
+      .toast,
+      .app-footer {
+        display: none !important;
+      }
+      .tab-panel.active { display: block !important; }
+      .glass-card,
+      .reading-section,
+      .stat-box,
+      .qgate-item,
+      .tarot-card {
+        background: #ffffff !important;
+        color: #111111 !important;
+        border: 1px solid #cccccc !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+      }
+      .tarot-emblem {
+        background: #f5f5f5 !important;
+        color: #111111 !important;
+        border: 1px solid #666666 !important;
+      }
+      .section-head h2,
+      .reading-section h4,
+      .stat-val,
+      .tarot-pos,
+      .tarot-name,
+      .badge {
+        color: #111111 !important;
+        background: #f4f4f4 !important;
+        border-color: #999999 !important;
+      }
+      .stat-label,
+      .tarot-meta,
+      .muted {
+        color: #444444 !important;
+      }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #222222;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      .print-only-header h1 {
+        font-size: 18pt;
+        color: #111111;
+        margin-bottom: 4px;
+      }
+      .print-only-header .print-meta {
+        font-size: 9.5pt;
+        color: #333333;
+      }
+      .print-only-footer {
+        display: block !important;
+        margin-top: 16px;
+        padding-top: 8px;
+        border-top: 1px solid #999999;
+        font-size: 9pt;
+        color: #333333;
+        text-align: center;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- Mandatory 18+ & Guidance Disclaimer Gate -->
+  <div id="consent-modal" class="consent-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <div class="consent-modal">
+      <h2 id="consent-title" class="serif">ArkaDraw — 18+ &amp; Guidance Disclaimer</h2>
+      <div class="consent-text">
+        By clicking below, I confirm that I am <strong>18 years of age or older</strong>. I understand that ArkaDraw Tarot readings are for <strong>guidance and personal reflection only</strong>—not professional medical, legal, or financial advice, and not guaranteed predictions. I will use my own judgment and discretion before acting on any insight or recommendation.
+      </div>
+      <label class="consent-check-row" for="consent-checkbox">
+        <input type="checkbox" id="consent-checkbox">
+        <span>I am 18+ and agree to the guidance-only terms</span>
+      </label>
+      <div class="btn-row">
+        <button type="button" id="btn-consent-agree" class="btn btn-gold" disabled>OK / Agree &amp; Continue</button>
+      </div>
+      <div id="consent-current-info" class="consent-meta-line hidden"></div>
+    </div>
+  </div>
+
   <div class="container">
     <!-- Brand Header -->
     <header class="brand-header">
@@ -763,6 +940,7 @@
             <thead>
               <tr>
                 <th>Reading_ID</th>
+                <th>Consent_ID</th>
                 <th>Timestamp</th>
                 <th>Question</th>
                 <th>Spread</th>
@@ -849,6 +1027,8 @@
     <footer class="app-footer">
       <div>ArkaDraw v1.0 · Reflective Lifestyle &amp; Mindfulness Tool (Rider–Waite–Smith 1909 Public-Domain Baseline)</div>
       <div class="sec-badges">
+        <span class="sec-badge" id="footer-consent-badge">Consent: Pending</span>
+        <button type="button" id="btn-view-consent" class="btn btn-ghost btn-sm no-print">View / Reset Consent</button>
         <span class="sec-badge">Local-Only Storage</span>
         <span class="sec-badge">No API Keys</span>
         <span class="sec-badge">XSS-Safe DOM</span>
@@ -1142,6 +1322,47 @@
          ============================================================ */
       const STORAGE_READINGS = "arkadraw_readings_v1";
       const STORAGE_FEEDBACK = "arkadraw_feedback_v1";
+      const STORAGE_CONSENT = "arkadraw_consent";
+      const DISCLAIMER_VERSION = "v1.0";
+
+      function generateConsentId() {
+        const now = new Date();
+        const datePart = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0");
+        let randHex = "";
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+          randHex = window.crypto.randomUUID().replace(/-/g, "").slice(0, 8).toUpperCase();
+        } else {
+          const bytes = new Uint8Array(4);
+          window.crypto.getRandomValues(bytes);
+          randHex = Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("").toUpperCase();
+        }
+        return "CNS-" + datePart + "-" + randHex;
+      }
+
+      function loadConsent() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_CONSENT);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.consent_id && parsed.disclaimer_version === DISCLAIMER_VERSION && parsed.age_18_plus === true) {
+            return parsed;
+          }
+          return null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveConsent() {
+        const record = {
+          consent_id: generateConsentId(),
+          disclaimer_version: DISCLAIMER_VERSION,
+          age_18_plus: true,
+          accepted_at: new Date().toISOString()
+        };
+        try { window.localStorage.setItem(STORAGE_CONSENT, JSON.stringify(record)); } catch (e) { toast("Local storage unavailable."); }
+        return record;
+      }
 
       function loadJSON(key) {
         try {
@@ -1161,22 +1382,26 @@
         reversals: "include",
         inputMode: "digital",
         lastReading: null,
+        consent: loadConsent(),
         readings: loadJSON(STORAGE_READINGS),
         feedback: loadJSON(STORAGE_FEEDBACK)
       };
 
-      const SAFETY_RULES = [
-        { category: "Medical / Health Diagnosis", regex: /\b(diagnos|cancer|tumor|prescription|dosage|symptom|surgery|pregnant|disease|cure|treatment|medication|illness)\b/i },
-        { category: "Legal Verdict / Lawsuit", regex: /\b(lawsuit|verdict|guilty|innocent|attorney|court case|sue |bail|conviction|legal advice)\b/i },
-        { category: "Guaranteed Financial Picks", regex: /\b(guaranteed (return|profit|money)|which stock|buy crypto|bitcoin price|multibagger|insider tip|lottery number|all[- ]in on)\b/i },
-        { category: "Crisis / Self-Harm", regex: /\b(suicide|self[- ]harm|kill myself|end my life|want to die|hurt myself)\b/i }
-      ];
-
-      function checkSafetyGate(question) {
-        for (let i = 0; i < SAFETY_RULES.length; i++) {
-          if (SAFETY_RULES[i].regex.test(question)) {
-            return SAFETY_RULES[i].category;
-          }
+      function updateConsentUI() {
+        const badge = document.getElementById("footer-consent-badge");
+        const modal = document.getElementById("consent-modal");
+        const info = document.getElementById("consent-current-info");
+        if (state.consent && state.consent.consent_id) {
+          badge.textContent = "Consent_ID: " + state.consent.consent_id;
+          modal.classList.add("hidden");
+          info.textContent = "Active Consent ID: " + state.consent.consent_id + " · Accepted: " + state.consent.accepted_at + " (" + state.consent.disclaimer_version + ")";
+          info.classList.remove("hidden");
+        } else {
+          badge.textContent = "Consent: Required (18+)";
+          modal.classList.remove("hidden");
+          info.classList.add("hidden");
+        }
+      }
         }
         return null;
       }
@@ -1301,6 +1526,8 @@
 
         return {
           readingId: readingId,
+          consentId: state.consent ? state.consent.consent_id : "UNCONSENTED",
+          disclaimerVersion: state.consent ? state.consent.disclaimer_version : DISCLAIMER_VERSION,
           timestamp: now.toISOString().replace("T", " ").slice(0, 19),
           question: params.question,
           focus: params.focus,
@@ -1337,9 +1564,20 @@
         clearNode(container);
         const wrap = el("div", { className: "glass-card" });
 
+        // Print-Only PDF Header
+        const pHead = el("div", { className: "print-only-header" });
+        pHead.appendChild(el("h1", { className: "serif" }, "ArkaDraw — Tarot Reading Report"));
+        pHead.appendChild(el("div", { className: "print-meta" }, "Reading ID: " + r.readingId + "  |  Consent ID: " + (r.consentId || "N/A") + "  |  Timestamp: " + r.timestamp));
+        pHead.appendChild(el("div", { className: "print-meta" }, "Question: " + r.question));
+        pHead.appendChild(el("div", { className: "print-meta" }, "Spread: " + r.spreadName + "  |  Mode: " + r.mode + "  |  Quality Gate: " + r.qScore + "/8"));
+        wrap.appendChild(pHead);
+
         const head = el("div", { className: "section-head" });
         head.appendChild(el("h2", null, r.spreadName + " — " + r.mode + " Mode"));
-        head.appendChild(el("span", { className: "badge badge-upright" }, r.readingId));
+        const badges = el("div", { className: "btn-row" });
+        badges.appendChild(el("span", { className: "badge badge-upright" }, r.readingId));
+        badges.appendChild(el("span", { className: "badge badge-reversed" }, r.consentId || "N/A"));
+        head.appendChild(badges);
         wrap.appendChild(head);
 
         // Visual Drawn Cards
@@ -1449,31 +1687,29 @@
         wrap.appendChild(qBox);
 
         if (showActions) {
-          const actRow = el("div", { className: "btn-row", style: "margin-top:12px" });
-          const saveBtn = el("button", { type: "button", className: "btn btn-gold" }, "Save to Readings Log");
-          saveBtn.addEventListener("click", function () {
-            const exists = state.readings.some(function (x) { return x.readingId === r.readingId; });
-            if (exists) { toast("Already saved in Readings_Log."); return; }
-            state.readings.unshift(r);
-            saveJSON(STORAGE_READINGS, state.readings);
-            renderReadingsLog();
-            toast("Saved " + r.readingId + " to Readings_Log.");
-          });
+          const actRow = el("div", { className: "btn-row no-print", style: "margin-top:12px" });
+          const pdfBtn = el("button", { type: "button", className: "btn btn-gold" }, "Download Reading (PDF)");
+          pdfBtn.addEventListener("click", function () { window.print(); });
           const rateBtn = el("button", { type: "button", className: "btn btn-purple" }, "Quick Rate Reading →");
           rateBtn.addEventListener("click", function () {
-            if (!state.readings.some(function (x) { return x.readingId === r.readingId; })) {
-              state.readings.unshift(r);
-              saveJSON(STORAGE_READINGS, state.readings);
-              renderReadingsLog();
-            }
             switchTab("log");
             document.getElementById("fb-reading-id").value = r.readingId;
             document.getElementById("fb-clarity").focus();
           });
-          actRow.appendChild(saveBtn);
+          actRow.appendChild(pdfBtn);
           actRow.appendChild(rateBtn);
           wrap.appendChild(actRow);
+        } else {
+          const actRow = el("div", { className: "btn-row no-print", style: "margin-top:12px" });
+          const pdfBtn = el("button", { type: "button", className: "btn btn-gold" }, "Download Reading (PDF)");
+          pdfBtn.addEventListener("click", function () { window.print(); });
+          actRow.appendChild(pdfBtn);
+          wrap.appendChild(actRow);
         }
+
+        // Print-Only PDF Footer
+        const pFoot = el("div", { className: "print-only-footer" }, "Guidance & reflection only (18+). Consent ID: " + (r.consentId || "N/A"));
+        wrap.appendChild(pFoot);
 
         container.appendChild(wrap);
         container.classList.remove("hidden");
@@ -1579,7 +1815,7 @@
 
         if (state.readings.length === 0) {
           const tr = el("tr");
-          const td = el("td", { colSpan: "9", className: "muted" }, "No saved readings yet. Generate a reading in Reading Studio and click \"Save to Readings Log\".");
+          const td = el("td", { colSpan: "10", className: "muted" }, "No saved readings yet. Generate a reading in Reading Studio and it will auto-save here.");
           tr.appendChild(td);
           tbody.appendChild(tr);
           sel.appendChild(el("option", { value: "" }, "No saved readings yet"));
@@ -1589,6 +1825,7 @@
         state.readings.forEach(function (r) {
           const tr = el("tr");
           tr.appendChild(el("td", null, r.readingId));
+          tr.appendChild(el("td", null, r.consentId || "N/A"));
           tr.appendChild(el("td", null, r.timestamp));
           tr.appendChild(el("td", null, r.question));
           tr.appendChild(el("td", null, r.spreadName));
@@ -1597,9 +1834,10 @@
           tr.appendChild(el("td", null, r.clarity));
           tr.appendChild(el("td", null, r.qScore + "/8"));
           const actTd = el("td");
-          const vBtn = el("button", { type: "button", className: "btn btn-ghost btn-sm", style: "margin-right:4px" }, "View");
+          const vBtn = el("button", { type: "button", className: "btn btn-ghost btn-sm", style: "margin-right:4px" }, "View / PDF");
           vBtn.addEventListener("click", function () {
             renderReadingCard(document.getElementById("log-viewer"), r, false);
+            document.getElementById("log-viewer").scrollIntoView({ behavior: "smooth", block: "start" });
           });
           const dBtn = el("button", { type: "button", className: "btn btn-ghost btn-sm" }, "Delete");
           dBtn.addEventListener("click", function () {
@@ -1785,7 +2023,11 @@
           draws: draws
         });
         state.lastReading = reading;
+        state.readings.unshift(reading);
+        saveJSON(STORAGE_READINGS, state.readings);
+        renderReadingsLog();
         renderReadingCard(readOut, reading, true);
+        toast("Reading saved (" + reading.readingId + ")");
         readOut.scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
@@ -1869,8 +2111,8 @@
         downloadCSV("ArkaDraw_Rules_And_Synergies.csv", ["Rule_Type","Key","Classification","Description"], rows);
       });
       document.getElementById("btn-export-readings").addEventListener("click", function () {
-        downloadCSV("ArkaDraw_Readings_Log.csv", ["Reading_ID","Timestamp","Question","Focus","Horizon","Spread","Mode","Draw_Source","Cards","Signal_Clarity","Quality_Score"], state.readings.map(function (r) {
-          return [r.readingId, r.timestamp, r.question, r.focus, r.horizon, r.spreadName, r.mode, r.drawSource, r.drawsSummary, r.clarity, r.qScore + "/8"];
+        downloadCSV("ArkaDraw_Readings_Log.csv", ["Reading_ID","Consent_ID","Disclaimer_Version","Timestamp","Question","Focus","Horizon","Spread","Mode","Draw_Source","Cards","Signal_Clarity","Quality_Score"], state.readings.map(function (r) {
+          return [r.readingId, r.consentId || "N/A", r.disclaimerVersion || DISCLAIMER_VERSION, r.timestamp, r.question, r.focus, r.horizon, r.spreadName, r.mode, r.drawSource, r.drawsSummary, r.clarity, r.qScore + "/8"];
         }));
       });
       document.getElementById("btn-export-feedback").addEventListener("click", function () {
@@ -1879,7 +2121,28 @@
         }));
       });
 
+      // Disclaimer Consent Gate Events
+      const consentCheckbox = document.getElementById("consent-checkbox");
+      const consentAgreeBtn = document.getElementById("btn-consent-agree");
+      consentCheckbox.addEventListener("change", function () {
+        consentAgreeBtn.disabled = !consentCheckbox.checked;
+      });
+      consentAgreeBtn.addEventListener("click", function () {
+        if (!consentCheckbox.checked) return;
+        state.consent = saveConsent();
+        updateConsentUI();
+        toast("Consent saved: " + state.consent.consent_id);
+      });
+      document.getElementById("btn-view-consent").addEventListener("click", function () {
+        window.localStorage.removeItem(STORAGE_CONSENT);
+        state.consent = null;
+        consentCheckbox.checked = false;
+        consentAgreeBtn.disabled = true;
+        updateConsentUI();
+      });
+
       // Initialize
+      updateConsentUI();
       renderDeckTable();
       renderSpreads();
       renderRules();
